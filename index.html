@@ -842,6 +842,93 @@
       const STORAGE_RECIPIENT_KEY = 'christmas_tree_recipient_v1';
       let recipientName = '我亲爱的朋友';
 
+      // Supabase Real-Time Cloud Sync Config
+      const SUPABASE_URL = 'https://lzkegejivejhnmakwqkg.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_A2B1tfiZTink2TpnjNxlNg_Y96zesLk';
+      const ROOM_ID = new URLSearchParams(location.search).get('room') || 'default';
+      let lastCloudSignature = '';
+
+      function formatShortTime(isoStr) {
+        try {
+          const d = isoStr ? new Date(isoStr) : new Date();
+          return `${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        } catch (e) {
+          return '';
+        }
+      }
+
+      async function fetchCloudWishes(isInitial = false) {
+        try {
+          const url = `${SUPABASE_URL}/rest/v1/wishes?room=eq.${encodeURIComponent(ROOM_ID)}&select=id,text,created_at&order=created_at.desc&limit=60`;
+          const res = await fetch(url, {
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`
+            }
+          });
+          if (!res.ok) return;
+          const rows = await res.json();
+          if (!Array.isArray(rows)) return;
+
+          const sig = rows.map((r) => `${r.id}:${r.text}`).join('|');
+          if (sig === lastCloudSignature) return;
+          const hadPrevious = lastCloudSignature !== '';
+          lastCloudSignature = sig;
+
+          hiddenBlessings = rows.map((r) => ({
+            id: r.id,
+            text: r.text,
+            time: formatShortTime(r.created_at)
+          }));
+
+          try { localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(hiddenBlessings)); } catch (e) {}
+          updateBlessingBadge();
+          renderRevealList();
+          startLeftTypewriter();
+
+          if (hadPrevious && !isInitial && rows.length > 0) {
+            spawnFirework(width * 0.5, height * 0.35, true);
+            showToast('✨ 收到一条新祝福！');
+          }
+        } catch (e) {
+          // Offline or table not created yet: silently keep local mode
+        }
+      }
+
+      async function postCloudWish(text) {
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/wishes`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+              'Content-Type': 'application/json',
+              Prefer: 'return=representation'
+            },
+            body: JSON.stringify({ room: ROOM_ID, text })
+          });
+          if (res.ok) {
+            const inserted = await res.json();
+            if (Array.isArray(inserted) && inserted[0]) {
+              fetchCloudWishes(true);
+            }
+          }
+        } catch (e) {}
+      }
+
+      async function deleteCloudWish(id) {
+        if (!id) return;
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/wishes?id=eq.${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`
+            }
+          });
+        } catch (e) {}
+      }
+
       const RANDOM_BLESSING_SETS = [
         {
           heading: '圣诞快乐，老朋友！',
@@ -1093,7 +1180,8 @@
             delBtn.textContent = '×';
             delBtn.addEventListener('click', (ev) => {
               ev.stopPropagation();
-              hiddenBlessings.splice(item.idx, 1);
+              const removed = hiddenBlessings.splice(item.idx, 1)[0];
+              if (removed && removed.id) deleteCloudWish(removed.id);
               saveBlessingsRealtime();
               showToast('已删除该条祝福');
             });
@@ -2508,6 +2596,7 @@
             const timeStr = `${now.getMonth() + 1}月${now.getDate()}日 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
             hiddenBlessings.unshift({ text: val, time: timeStr });
             saveBlessingsRealtime();
+            postCloudWish(val);
             if (isTreeOpenedForBlessings) closeTreeAndHide();
             spawnAbsorbingWishStars();
             showToast('✨ 祝福语已藏进圣诞树并实时保存！');
@@ -2657,6 +2746,9 @@
       buildTree();
       updateCountdown();
       setInterval(updateCountdown, 1000);
+      fetchCloudWishes(true);
+      setInterval(() => fetchCloudWishes(false), 3000);
+      window.addEventListener('focus', () => fetchCloudWishes(false));
       requestAnimationFrame(animate);
     })();
   </script>
