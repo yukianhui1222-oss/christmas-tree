@@ -208,6 +208,40 @@
       margin: 0 2px;
     }
 
+    .volume-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 62px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #8be9fd;
+      box-shadow: 0 0 8px rgba(139, 233, 253, 0.7);
+      cursor: pointer;
+    }
+
     .ui-restore {
       position: fixed;
       bottom: 20px;
@@ -613,6 +647,10 @@
       <button class="btn" id="btnParty">⚡ 派对狂欢</button>
       <button class="btn" id="btnMic">🎤 声控律动</button>
       <button class="btn" id="btnMusic">八音盒</button>
+      <label class="volume-wrap" title="调节八音盒音量">
+        <span id="volumeIcon">🔊</span>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="75" />
+      </label>
       <button class="btn" id="btnRelight">✨ 点亮仪式</button>
       <span class="divider"></span>
       <button class="btn active" id="btnWish">🎁 藏入祝福</button>
@@ -2521,6 +2559,27 @@
       });
 
       let audioCtx = null;
+      let masterGain = null;
+      let musicVolume = 0.75;
+      try {
+        const savedVol = localStorage.getItem('christmas_tree_volume_v1');
+        if (savedVol !== null) musicVolume = Math.max(0, Math.min(1, parseFloat(savedVol)));
+      } catch (e) {}
+
+      const volumeSlider = document.getElementById('volumeSlider');
+      const volumeIcon = document.getElementById('volumeIcon');
+      volumeSlider.value = Math.round(musicVolume * 100);
+      volumeIcon.textContent = musicVolume === 0 ? '🔇' : (musicVolume < 0.4 ? '🔉' : '🔊');
+
+      volumeSlider.addEventListener('input', () => {
+        musicVolume = Number(volumeSlider.value) / 100;
+        volumeIcon.textContent = musicVolume === 0 ? '🔇' : (musicVolume < 0.4 ? '🔉' : '🔊');
+        if (masterGain && audioCtx) {
+          masterGain.gain.setValueAtTime(musicVolume, audioCtx.currentTime);
+        }
+        try { localStorage.setItem('christmas_tree_volume_v1', String(musicVolume)); } catch (e) {}
+      });
+
       let musicPlaying = false;
       let musicTimer = null;
       const btnMusic = document.getElementById('btnMusic');
@@ -2542,8 +2601,18 @@
       ];
       let noteIdx = 0;
 
+      function ensureAudio() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(musicVolume, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
       function playTone(freq, dur, vol = 0.075, type = 'triangle') {
-        if (!audioCtx) return;
+        if (!audioCtx || !masterGain) return;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = type;
@@ -2552,7 +2621,7 @@
         gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur * 1.5);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(masterGain);
         osc.start();
         osc.stop(audioCtx.currentTime + dur * 1.55);
       }
@@ -2560,8 +2629,8 @@
       function scheduleNextNote() {
         if (!musicPlaying) return;
         const [freq, dur, bass] = MELODY[noteIdx];
-        playTone(freq, dur, 0.07, 'sine');
-        if (bass) playTone(bass, dur * 1.6, 0.035, 'triangle');
+        playTone(freq, dur, 0.09, 'sine');
+        if (bass) playTone(bass, dur * 1.6, 0.045, 'triangle');
         noteIdx = (noteIdx + 1) % MELODY.length;
         musicTimer = setTimeout(scheduleNextNote, dur * 920);
       }
@@ -2570,8 +2639,7 @@
         musicPlaying = !musicPlaying;
         btnMusic.classList.toggle('active', musicPlaying);
         if (musicPlaying) {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
+          ensureAudio();
           noteIdx = 0;
           scheduleNextNote();
         } else {
