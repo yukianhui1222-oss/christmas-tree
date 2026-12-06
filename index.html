@@ -237,6 +237,80 @@
       opacity: 0;
     }
 
+    .left-typewriter {
+      position: fixed;
+      left: 26px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(30vw, 310px);
+      max-height: 54vh;
+      overflow-y: auto;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(6, 14, 30, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-left: 2px solid rgba(139, 233, 253, 0.55);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      z-index: 9;
+      pointer-events: auto;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .left-typewriter.visible {
+      opacity: 1;
+    }
+
+    .left-typewriter.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .left-typewriter-head {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(139, 233, 253, 0.85);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .left-typewriter-body {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #fff9e6;
+      text-shadow: 0 0 12px rgba(139, 233, 253, 0.4);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: #ffd166;
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: blinkCursor 0.8s steps(2, start) infinite;
+    }
+
+    @keyframes blinkCursor {
+      to { opacity: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .left-typewriter {
+        left: 14px;
+        top: 122px;
+        transform: none;
+        width: calc(100vw - 28px);
+        max-height: 150px;
+        padding: 10px 14px;
+      }
+    }
+
     .floating-stage {
       position: fixed;
       inset: 0;
@@ -445,6 +519,14 @@
   </div>
 
   <div class="hint" id="hint">✨ 快捷键：Space 放烟花 · M 开关音乐 · H 隐藏界面 · 手机摇一摇有惊喜</div>
+
+  <aside class="left-typewriter" id="leftTypewriter">
+    <div class="left-typewriter-head">
+      <span>💌 写给你的圣诞寄语</span>
+      <button class="del-btn" id="btnHideTypewriter" title="收起">×</button>
+    </div>
+    <div class="left-typewriter-body" id="leftTypewriterBody"></div>
+  </aside>
 
   <div class="floating-stage" id="floatingStage"></div>
   <div class="reveal-bar" id="revealBar">
@@ -668,11 +750,59 @@
         } catch (e) {}
       }
 
+      let typewriterTimer = null;
+
+      function startLeftTypewriter() {
+        clearTimeout(typewriterTimer);
+        const panel = document.getElementById('leftTypewriter');
+        const body = document.getElementById('leftTypewriterBody');
+        if (!hiddenBlessings || hiddenBlessings.length === 0) {
+          panel.classList.remove('visible');
+          body.innerHTML = '';
+          return;
+        }
+
+        panel.classList.add('visible');
+        panel.classList.remove('hidden');
+        body.innerHTML = '';
+
+        // Build lines from all blessings (oldest or newest first)
+        const fullText = hiddenBlessings.map((item) => `✨ ${item.text}`).join('\n');
+        let idx = 0;
+
+        const textNode = document.createTextNode('');
+        const cursor = document.createElement('span');
+        cursor.className = 'type-cursor';
+        body.appendChild(textNode);
+        body.appendChild(cursor);
+
+        function typeNext() {
+          if (idx < fullText.length) {
+            const ch = fullText[idx++];
+            textNode.nodeValue += ch;
+            panel.scrollTop = panel.scrollHeight;
+            const delay = ch === '\n' ? 380 : (ch === '，' || ch === '。' || ch === '！' || ch === ',' ? 220 : 95);
+            typewriterTimer = setTimeout(typeNext, delay);
+          } else {
+            setTimeout(() => {
+              if (cursor.parentNode) cursor.style.display = 'none';
+            }, 1800);
+          }
+        }
+
+        typewriterTimer = setTimeout(typeNext, 450);
+      }
+
+      document.getElementById('btnHideTypewriter').addEventListener('click', () => {
+        document.getElementById('leftTypewriter').classList.add('hidden');
+      });
+
       function saveBlessingsRealtime() {
         try { localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(hiddenBlessings)); } catch (e) {}
         encodeStateToHash();
         updateBlessingBadge();
         renderRevealList();
+        startLeftTypewriter();
       }
 
       function loadPersistedState() {
@@ -713,6 +843,7 @@
         }
         try { localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(hiddenBlessings)); } catch (e) {}
         updateBlessingBadge();
+        startLeftTypewriter();
       }
 
       function updateBlessingBadge() {
