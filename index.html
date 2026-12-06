@@ -237,105 +237,109 @@
       opacity: 0;
     }
 
-    .reveal-overlay {
+    .floating-stage {
       position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.86);
-      width: min(90vw, 500px);
-      max-height: 58vh;
-      overflow-y: auto;
-      padding: 22px 20px;
-      border-radius: 24px;
-      background: rgba(10, 15, 32, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(139, 233, 253, 0.42);
-      box-shadow: 0 0 60px rgba(139, 233, 253, 0.2), 0 20px 50px rgba(0, 0, 0, 0.6);
-      text-align: center;
+      inset: 0;
+      pointer-events: none;
       z-index: 15;
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s ease;
     }
 
-    .reveal-overlay.open {
+    .floating-stage.open {
       opacity: 1;
+    }
+
+    .floating-wish {
+      position: absolute;
+      top: 0;
+      left: 0;
       pointer-events: auto;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    .reveal-overlay h2 {
-      font-size: 18px;
-      letter-spacing: 0.1em;
-      color: #e0f7ff;
-      margin-bottom: 14px;
-    }
-
-    .reveal-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .reveal-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(139, 233, 253, 0.22);
-      text-align: left;
-      animation: fadeInUp 0.4s ease backwards;
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .reveal-text {
-      font-size: 15px;
-      line-height: 1.5;
+      max-width: min(76vw, 340px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(10, 18, 38, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(139, 233, 253, 0.36);
+      box-shadow: 0 0 26px rgba(139, 233, 253, 0.22), 0 8px 24px rgba(0, 0, 0, 0.45);
       color: #fff9e6;
-      word-break: break-word;
-      flex: 1;
+      font-size: 14.5px;
+      line-height: 1.4;
+      cursor: default;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+      will-change: transform;
     }
 
-    .reveal-time {
+    .floating-wish:hover {
+      border-color: rgba(255, 214, 102, 0.85);
+      box-shadow: 0 0 36px rgba(255, 214, 102, 0.38), 0 10px 30px rgba(0, 0, 0, 0.6);
+      z-index: 18;
+    }
+
+    .floating-wish .wish-body {
+      word-break: break-word;
+    }
+
+    .floating-wish .wish-meta {
       display: block;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.45);
-      margin-top: 3px;
+      font-size: 10.5px;
+      color: rgba(186, 230, 253, 0.6);
+      margin-top: 2px;
     }
 
     .del-btn {
       appearance: none;
       border: none;
-      background: rgba(255, 77, 109, 0.18);
+      background: rgba(255, 77, 109, 0.2);
       color: #ff8fa3;
-      width: 26px;
-      height: 26px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
       flex-shrink: 0;
-      transition: background 0.2s;
+      opacity: 0.7;
+      transition: background 0.2s, opacity 0.2s;
     }
 
+    .floating-wish:hover .del-btn,
     .del-btn:hover {
-      background: rgba(255, 77, 109, 0.4);
+      opacity: 1;
+      background: rgba(255, 77, 109, 0.45);
       color: #fff;
     }
 
-    .reveal-actions {
+    .reveal-bar {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(10, 16, 34, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(139, 233, 253, 0.35);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      z-index: 16;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      max-width: calc(100vw - 24px);
+    }
+
+    .reveal-bar.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
     }
 
     .wish-modal {
@@ -442,14 +446,11 @@
 
   <div class="hint" id="hint">✨ 快捷键：Space 放烟花 · M 开关音乐 · H 隐藏界面 · 手机摇一摇有惊喜</div>
 
-  <div class="reveal-overlay" id="revealOverlay">
-    <h2>✨ 圣诞树里的隐藏祝福 ✨</h2>
-    <div class="reveal-list" id="revealList"></div>
-    <div class="reveal-actions">
-      <button class="btn active" id="btnAddMore">✨ 再藏一条祝福</button>
-      <button class="btn" id="btnCopyShare">🔗 复制分享链接</button>
-      <button class="btn" id="btnCloseTree">🎄 合拢圣诞树</button>
-    </div>
+  <div class="floating-stage" id="floatingStage"></div>
+  <div class="reveal-bar" id="revealBar">
+    <button class="btn active" id="btnAddMore">✨ 再藏一条祝福</button>
+    <button class="btn" id="btnCopyShare">🔗 复制分享链接</button>
+    <button class="btn" id="btnCloseTree">🎄 合拢圣诞树</button>
   </div>
 
   <div class="controls" id="controls">
@@ -723,46 +724,92 @@
         }
       }
 
-      function renderRevealList() {
-        const listEl = document.getElementById('revealList');
-        listEl.innerHTML = '';
-        if (hiddenBlessings.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'reveal-item';
-          empty.innerHTML = '<div class="reveal-text">🎄 圣诞树里暂时还没有藏入祝福语，点击下方「再藏一条祝福」写下你的第一句圣诞寄语吧！</div>';
-          listEl.appendChild(empty);
-          return;
-        }
-        hiddenBlessings.forEach((item, idx) => {
-          const row = document.createElement('div');
-          row.className = 'reveal-item';
-          row.style.animationDelay = `${idx * 0.06}s`;
+      const floatingBlessingCards = [];
 
-          const textWrap = document.createElement('div');
-          textWrap.className = 'reveal-text';
-          textWrap.textContent = `✨ ${item.text}`;
+      function renderRevealList() {
+        const stage = document.getElementById('floatingStage');
+        stage.innerHTML = '';
+        floatingBlessingCards.length = 0;
+
+        const items = hiddenBlessings.length > 0
+          ? hiddenBlessings.map((b, idx) => ({ ...b, idx, isPlaceholder: false }))
+          : [{ text: '树里还没有藏祝福，点击下方「再藏一条祝福」写一句吧', time: '', idx: -1, isPlaceholder: true }];
+
+        const safeW = Math.max(260, width - 260);
+        const safeH = Math.max(200, height - 290);
+
+        items.forEach((item, i) => {
+          const card = document.createElement('div');
+          card.className = 'floating-wish';
+
+          const body = document.createElement('div');
+          body.className = 'wish-body';
+          body.textContent = `✨ ${item.text}`;
 
           if (item.time) {
-            const timeEl = document.createElement('span');
-            timeEl.className = 'reveal-time';
-            timeEl.textContent = item.time;
-            textWrap.appendChild(timeEl);
+            const meta = document.createElement('span');
+            meta.className = 'wish-meta';
+            meta.textContent = item.time;
+            body.appendChild(meta);
           }
 
-          const delBtn = document.createElement('button');
-          delBtn.className = 'del-btn';
-          delBtn.title = '删除这条祝福';
-          delBtn.textContent = '×';
-          delBtn.addEventListener('click', () => {
-            hiddenBlessings.splice(idx, 1);
-            saveBlessingsRealtime();
-            showToast('已删除该条祝福');
-          });
+          card.appendChild(body);
 
-          row.appendChild(textWrap);
-          row.appendChild(delBtn);
-          listEl.appendChild(row);
+          if (!item.isPlaceholder) {
+            const delBtn = document.createElement('button');
+            delBtn.className = 'del-btn';
+            delBtn.title = '删除这条祝福';
+            delBtn.textContent = '×';
+            delBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              hiddenBlessings.splice(item.idx, 1);
+              saveBlessingsRealtime();
+              showToast('已删除该条祝福');
+            });
+            card.appendChild(delBtn);
+          }
+
+          const cardState = {
+            el: card,
+            x: 60 + Math.random() * safeW,
+            y: 110 + Math.random() * safeH,
+            vx: (Math.random() < 0.5 ? -1 : 1) * (0.28 + Math.random() * 0.42),
+            vy: (Math.random() < 0.5 ? -1 : 1) * (0.2 + Math.random() * 0.35),
+            phase: Math.random() * Math.PI * 2,
+            swaySpeed: 0.8 + Math.random() * 1.1,
+            paused: false
+          };
+
+          card.addEventListener('mouseenter', () => { cardState.paused = true; });
+          card.addEventListener('mouseleave', () => { cardState.paused = false; });
+
+          stage.appendChild(card);
+          floatingBlessingCards.push(cardState);
         });
+      }
+
+      function updateFloatingBlessingCards(time) {
+        if (!isTreeOpenedForBlessings || floatingBlessingCards.length === 0) return;
+        const minX = 20;
+        const maxX = Math.max(120, width - 260);
+        const minY = 95;
+        const maxY = Math.max(180, height - 185);
+
+        for (let i = 0; i < floatingBlessingCards.length; i++) {
+          const c = floatingBlessingCards[i];
+          if (!c.paused) {
+            c.x += c.vx + Math.sin(time * c.swaySpeed + c.phase) * 0.25;
+            c.y += c.vy + Math.cos(time * c.swaySpeed * 0.8 + c.phase) * 0.2;
+
+            if (c.x < minX) { c.x = minX; c.vx = Math.abs(c.vx); }
+            else if (c.x > maxX) { c.x = maxX; c.vx = -Math.abs(c.vx); }
+
+            if (c.y < minY) { c.y = minY; c.vy = Math.abs(c.vy); }
+            else if (c.y > maxY) { c.y = maxY; c.vy = -Math.abs(c.vy); }
+          }
+          const tilt = Math.sin(time * 1.1 + c.phase) * 2.2;
+          c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+        }
       }
 
       const btnShape = document.getElementById('btnShape');
@@ -775,14 +822,16 @@
         btnShape.textContent = SHAPE_LABELS.explode;
         spawnFirework(width * 0.5, height * 0.48, true);
         renderRevealList();
-        document.getElementById('revealOverlay').classList.add('open');
+        document.getElementById('floatingStage').classList.add('open');
+        document.getElementById('revealBar').classList.add('open');
         const hint = document.getElementById('hint');
         if (hint) hint.classList.add('hidden');
       }
 
       function closeTreeAndHide() {
         isTreeOpenedForBlessings = false;
-        document.getElementById('revealOverlay').classList.remove('open');
+        document.getElementById('floatingStage').classList.remove('open');
+        document.getElementById('revealBar').classList.remove('open');
         shapeMode = 'tree';
         btnShape.textContent = SHAPE_LABELS.tree;
       }
@@ -1875,6 +1924,7 @@
           ctx.restore();
         }
 
+        updateFloatingBlessingCards(time);
         requestAnimationFrame(animate);
       }
 
@@ -1940,7 +1990,8 @@
         btnShape.textContent = SHAPE_LABELS[shapeMode];
         if (shapeMode !== 'explode' && isTreeOpenedForBlessings) {
           isTreeOpenedForBlessings = false;
-          document.getElementById('revealOverlay').classList.remove('open');
+          document.getElementById('floatingStage').classList.remove('open');
+          document.getElementById('revealBar').classList.remove('open');
         }
         spawnFirework(width * 0.5, height * 0.48, true);
       });
