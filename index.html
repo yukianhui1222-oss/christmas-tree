@@ -822,13 +822,24 @@
 
       function encodeStateToHash() {
         try {
-          const data = {
-            t: document.getElementById('titleText').textContent,
-            r: recipientName,
-            w: hiddenBlessings
-          };
-          const json = JSON.stringify(data);
-          const b64 = btoa(unescape(encodeURIComponent(json)));
+          const titleVal = document.getElementById('titleText').textContent;
+          const hasCustomTitle = titleVal && titleVal !== 'MERRY CHRISTMAS';
+          const hasCustomRecipient = recipientName && recipientName !== '我亲爱的朋友';
+          const hasWishes = hiddenBlessings.length > 0;
+
+          if (!hasCustomTitle && !hasCustomRecipient && !hasWishes) {
+            if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+            return;
+          }
+
+          const compact = [
+            hasCustomRecipient ? recipientName : '',
+            hasCustomTitle ? titleVal : '',
+            ...hiddenBlessings.map((b) => b.text)
+          ];
+          const json = JSON.stringify(compact);
+          const b64 = btoa(unescape(encodeURIComponent(json)))
+            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
           history.replaceState(null, '', '#s=' + b64);
         } catch (e) {}
       }
@@ -939,18 +950,31 @@
 
         try {
           if (location.hash.startsWith('#s=')) {
-            const b64 = location.hash.slice(3);
+            let b64 = location.hash.slice(3).replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
             const json = decodeURIComponent(escape(atob(b64)));
             const data = JSON.parse(json);
-            if (data.t) loadedTitle = data.t;
-            if (data.r) loadedRecipient = data.r;
-            if (Array.isArray(data.w) && data.w.length > 0) {
-              const existingTexts = new Set(loadedWishes.map((x) => x.text + '|' + x.time));
-              data.w.forEach((item) => {
-                if (item && item.text && !existingTexts.has(item.text + '|' + item.time)) {
-                  loadedWishes.push(item);
+            if (Array.isArray(data)) {
+              if (data[0]) loadedRecipient = data[0];
+              if (data[1]) loadedTitle = data[1];
+              const existingTexts = new Set(loadedWishes.map((x) => x.text));
+              for (let i = 2; i < data.length; i++) {
+                const txt = data[i];
+                if (txt && !existingTexts.has(txt)) {
+                  loadedWishes.push({ text: txt, time: '' });
                 }
-              });
+              }
+            } else if (data && typeof data === 'object') {
+              if (data.t) loadedTitle = data.t;
+              if (data.r) loadedRecipient = data.r;
+              if (Array.isArray(data.w) && data.w.length > 0) {
+                const existingTexts = new Set(loadedWishes.map((x) => x.text));
+                data.w.forEach((item) => {
+                  if (item && item.text && !existingTexts.has(item.text)) {
+                    loadedWishes.push(item);
+                  }
+                });
+              }
             }
           }
         } catch (e) {}
