@@ -142,20 +142,28 @@
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 9px 13px;
+      gap: 7px;
+      padding: 10px 16px;
       background: rgba(8, 14, 30, 0.68);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(139, 233, 253, 0.18);
-      border-radius: 24px;
+      border-radius: 20px;
       box-shadow: 0 12px 42px rgba(0, 0, 0, 0.55);
       z-index: 10;
+      width: max-content;
       max-width: calc(100vw - 18px);
       transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
     }
 
     .controls.hidden {
@@ -586,26 +594,31 @@
   </div>
 
   <div class="controls" id="controls">
-    <button class="btn active" data-theme="icegold">赛博冰晶</button>
-    <button class="btn" data-theme="classic">经典金绿</button>
-    <button class="btn" data-theme="cyber">赛博霓虹</button>
-    <button class="btn" data-theme="rose">玫瑰星云</button>
-    <button class="btn" data-theme="rainbow">梦幻彩虹</button>
-    <span class="divider"></span>
-    <button class="btn active" id="btnShape">形态: 圣诞树</button>
-    <button class="btn active" id="btnRotate">自动旋转</button>
-    <button class="btn active" id="btnSnow">冰晶飘雪</button>
-    <button class="btn active" id="btnCodeBg">代码浪漫</button>
-    <button class="btn active" id="btnAurora">极光流星</button>
-    <button class="btn active" id="btnLanterns">许愿天灯</button>
-    <button class="btn" id="btnFireworks">烟花秀</button>
-    <button class="btn" id="btnParty">⚡ 派对狂欢</button>
-    <button class="btn" id="btnMic">🎤 声控律动</button>
-    <button class="btn" id="btnMusic">八音盒</button>
-    <button class="btn" id="btnRelight">✨ 点亮仪式</button>
-    <button class="btn active" id="btnWish">🎁 藏入祝福</button>
-    <button class="btn" id="btnSnap">📸 拍照</button>
-    <button class="btn" id="btnHide">隐藏界面</button>
+    <div class="control-row">
+      <button class="btn active" data-theme="icegold">赛博冰晶</button>
+      <button class="btn" data-theme="classic">经典金绿</button>
+      <button class="btn" data-theme="cyber">赛博霓虹</button>
+      <button class="btn" data-theme="rose">玫瑰星云</button>
+      <button class="btn" data-theme="rainbow">梦幻彩虹</button>
+      <span class="divider"></span>
+      <button class="btn active" id="btnRotate">自动旋转</button>
+      <button class="btn active" id="btnSnow">冰晶飘雪</button>
+      <button class="btn active" id="btnCodeBg">代码浪漫</button>
+      <button class="btn active" id="btnAurora">极光流星</button>
+      <button class="btn active" id="btnLanterns">许愿天灯</button>
+    </div>
+    <div class="control-row">
+      <button class="btn active" id="btnShape">形态: 圣诞树</button>
+      <button class="btn" id="btnFireworks">烟花秀</button>
+      <button class="btn" id="btnParty">⚡ 派对狂欢</button>
+      <button class="btn" id="btnMic">🎤 声控律动</button>
+      <button class="btn" id="btnMusic">八音盒</button>
+      <button class="btn" id="btnRelight">✨ 点亮仪式</button>
+      <span class="divider"></span>
+      <button class="btn active" id="btnWish">🎁 藏入祝福</button>
+      <button class="btn" id="btnSnap">📸 拍照</button>
+      <button class="btn" id="btnHide">隐藏界面</button>
+    </div>
   </div>
 
   <button class="btn ui-restore" id="btnShow">显示界面</button>
