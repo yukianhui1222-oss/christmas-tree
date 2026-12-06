@@ -239,27 +239,18 @@
 
     .left-typewriter {
       position: fixed;
-      left: 26px;
+      left: clamp(20px, 4.5vw, 64px);
       top: 50%;
       transform: translateY(-50%);
-      width: min(30vw, 310px);
-      max-height: 54vh;
+      width: min(34vw, 380px);
+      max-height: 62vh;
       overflow-y: auto;
-      padding: 16px 18px;
-      border-radius: 18px;
-      background: rgba(6, 14, 30, 0.45);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-left: 2px solid rgba(139, 233, 253, 0.55);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      padding: 6px 4px;
+      background: transparent;
       z-index: 9;
       pointer-events: auto;
-      opacity: 0;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .left-typewriter.visible {
       opacity: 1;
+      transition: opacity 0.5s ease;
     }
 
     .left-typewriter.hidden {
@@ -267,23 +258,76 @@
       pointer-events: none;
     }
 
-    .left-typewriter-head {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      color: rgba(139, 233, 253, 0.85);
+    .left-letter-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: #f8fafc;
+      text-shadow: 0 0 22px rgba(139, 233, 253, 0.45);
+      line-height: 1.15;
+    }
+
+    .left-letter-to {
+      margin-top: 4px;
+      margin-bottom: 18px;
+      font-size: clamp(0.88rem, 1.4vw, 1.02rem);
+      color: rgba(226, 232, 240, 0.85);
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-block;
+      transition: color 0.2s ease;
+    }
+
+    .left-letter-to:hover {
+      color: #ffd166;
+    }
+
+    .left-letter-heading {
+      font-size: clamp(1.02rem, 1.7vw, 1.2rem);
+      font-weight: 700;
+      color: #ffffff;
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      text-shadow: 0 0 14px rgba(139, 233, 253, 0.35);
     }
 
     .left-typewriter-body {
-      font-size: 14.5px;
-      line-height: 1.75;
-      color: #fff9e6;
-      text-shadow: 0 0 12px rgba(139, 233, 253, 0.4);
+      font-size: clamp(0.88rem, 1.45vw, 1.02rem);
+      line-height: 1.85;
+      color: rgba(241, 245, 249, 0.9);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75), 0 0 14px rgba(139, 233, 253, 0.28);
       white-space: pre-wrap;
       word-break: break-word;
+    }
+
+    .left-letter-tools {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .left-typewriter:hover .left-letter-tools {
+      opacity: 1;
+    }
+
+    .mini-pill {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.55);
+      color: rgba(226, 232, 240, 0.88);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-pill:hover {
+      background: rgba(139, 233, 253, 0.22);
+      border-color: rgba(139, 233, 253, 0.6);
+      color: #fff;
     }
 
     .type-cursor {
@@ -302,12 +346,14 @@
 
     @media (max-width: 760px) {
       .left-typewriter {
-        left: 14px;
-        top: 122px;
+        left: 16px;
+        top: 118px;
         transform: none;
-        width: calc(100vw - 28px);
-        max-height: 150px;
-        padding: 10px 14px;
+        width: calc(100vw - 32px);
+        max-height: 185px;
+      }
+      .left-letter-tools {
+        opacity: 0.85;
       }
     }
 
@@ -521,11 +567,15 @@
   <div class="hint" id="hint">✨ 快捷键：Space 放烟花 · M 开关音乐 · H 隐藏界面 · 手机摇一摇有惊喜</div>
 
   <aside class="left-typewriter" id="leftTypewriter">
-    <div class="left-typewriter-head">
-      <span>💌 写给你的圣诞寄语</span>
-      <button class="del-btn" id="btnHideTypewriter" title="收起">×</button>
-    </div>
+    <div class="left-letter-title">Merry Christmas</div>
+    <div class="left-letter-to" id="letterTo" title="点击可修改称呼">To：我亲爱的朋友</div>
+    <div class="left-letter-heading" id="letterHeading">圣诞快乐，老朋友！</div>
     <div class="left-typewriter-body" id="leftTypewriterBody"></div>
+    <div class="left-letter-tools">
+      <button class="mini-pill" id="btnEditTo">✏️ 改称呼</button>
+      <button class="mini-pill" id="btnRandomWish">🎲 换几句</button>
+      <button class="mini-pill" id="btnHideTypewriter">收起</button>
+    </div>
   </aside>
 
   <div class="floating-stage" id="floatingStage"></div>
@@ -738,10 +788,43 @@
         showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
       }
 
+      const STORAGE_RECIPIENT_KEY = 'christmas_tree_recipient_v1';
+      let recipientName = '我亲爱的朋友';
+
+      const RANDOM_BLESSING_SETS = [
+        {
+          heading: '圣诞快乐，老朋友！',
+          lines: '愿你一路都有好风景，也有热乎饭。\n攒下来的趣事，等见面咱们慢慢聊。'
+        },
+        {
+          heading: '圣诞快乐，愿你一直被温柔包围！',
+          lines: '愿冬日所有的浪漫与星光都奔你而来，\n所求皆如愿，所行化坦途。'
+        },
+        {
+          heading: '岁末将至，敬颂冬绥！',
+          lines: '愿你平安喜乐，万事胜意。\n在每一个平凡的日子里，都常怀欢喜。'
+        },
+        {
+          heading: '叮咚，你的圣诞好运已送达！',
+          lines: '把所有的烦恼都留在今年的风雪里，\n明天的你，一定会继续闪闪发光！'
+        },
+        {
+          heading: 'Merry Christmas，见字如晤！',
+          lines: '天很冷，记得多添衣，也要按时开心。\n愿我们年年岁岁，都能一起看雪放烟花。'
+        },
+        {
+          heading: '祝你圣诞快乐，不止今天！',
+          lines: '愿你眼里有光，心里有爱，脚下有远方，\n身边总有喜欢的人和温暖的事。'
+        }
+      ];
+
+      let currentRandomIdx = Math.floor(Math.random() * RANDOM_BLESSING_SETS.length);
+
       function encodeStateToHash() {
         try {
           const data = {
             t: document.getElementById('titleText').textContent,
+            r: recipientName,
             w: hiddenBlessings
           };
           const json = JSON.stringify(data);
@@ -755,21 +838,23 @@
       function startLeftTypewriter() {
         clearTimeout(typewriterTimer);
         const panel = document.getElementById('leftTypewriter');
+        const headingEl = document.getElementById('letterHeading');
         const body = document.getElementById('leftTypewriterBody');
-        if (!hiddenBlessings || hiddenBlessings.length === 0) {
-          panel.classList.remove('visible');
-          body.innerHTML = '';
-          return;
-        }
 
-        panel.classList.add('visible');
         panel.classList.remove('hidden');
         body.innerHTML = '';
 
-        // Build lines from all blessings (oldest or newest first)
-        const fullText = hiddenBlessings.map((item) => `✨ ${item.text}`).join('\n');
-        let idx = 0;
+        let fullText = '';
+        if (hiddenBlessings && hiddenBlessings.length > 0) {
+          headingEl.textContent = '圣诞快乐，致特别的你！';
+          fullText = hiddenBlessings.map((item) => item.text).join('\n');
+        } else {
+          const preset = RANDOM_BLESSING_SETS[currentRandomIdx % RANDOM_BLESSING_SETS.length];
+          headingEl.textContent = preset.heading;
+          fullText = preset.lines;
+        }
 
+        let idx = 0;
         const textNode = document.createTextNode('');
         const cursor = document.createElement('span');
         cursor.className = 'type-cursor';
@@ -790,11 +875,41 @@
           }
         }
 
-        typewriterTimer = setTimeout(typeNext, 450);
+        typewriterTimer = setTimeout(typeNext, 420);
       }
 
       document.getElementById('btnHideTypewriter').addEventListener('click', () => {
         document.getElementById('leftTypewriter').classList.add('hidden');
+      });
+
+      document.getElementById('btnRandomWish').addEventListener('click', () => {
+        currentRandomIdx = (currentRandomIdx + 1 + Math.floor(Math.random() * (RANDOM_BLESSING_SETS.length - 1))) % RANDOM_BLESSING_SETS.length;
+        if (hiddenBlessings.length > 0) {
+          const preset = RANDOM_BLESSING_SETS[currentRandomIdx];
+          document.getElementById('letterHeading').textContent = preset.heading;
+          clearTimeout(typewriterTimer);
+          const body = document.getElementById('leftTypewriterBody');
+          body.innerHTML = '';
+          const textNode = document.createTextNode('');
+          const cursor = document.createElement('span');
+          cursor.className = 'type-cursor';
+          body.appendChild(textNode);
+          body.appendChild(cursor);
+          let idx = 0;
+          const txt = preset.lines;
+          function step() {
+            if (idx < txt.length) {
+              const ch = txt[idx++];
+              textNode.nodeValue += ch;
+              typewriterTimer = setTimeout(step, ch === '\n' ? 360 : 90);
+            } else {
+              setTimeout(() => { if (cursor.parentNode) cursor.style.display = 'none'; }, 1500);
+            }
+          }
+          step();
+        } else {
+          startLeftTypewriter();
+        }
       });
 
       function saveBlessingsRealtime() {
@@ -807,6 +922,7 @@
 
       function loadPersistedState() {
         let loadedTitle = '';
+        let loadedRecipient = '';
         let loadedWishes = [];
 
         try {
@@ -817,6 +933,8 @@
           }
           const savedTitle = localStorage.getItem(STORAGE_TITLE_KEY);
           if (savedTitle) loadedTitle = savedTitle;
+          const savedRec = localStorage.getItem(STORAGE_RECIPIENT_KEY);
+          if (savedRec) loadedRecipient = savedRec;
         } catch (e) {}
 
         try {
@@ -825,6 +943,7 @@
             const json = decodeURIComponent(escape(atob(b64)));
             const data = JSON.parse(json);
             if (data.t) loadedTitle = data.t;
+            if (data.r) loadedRecipient = data.r;
             if (Array.isArray(data.w) && data.w.length > 0) {
               const existingTexts = new Set(loadedWishes.map((x) => x.text + '|' + x.time));
               data.w.forEach((item) => {
@@ -837,6 +956,12 @@
         } catch (e) {}
 
         hiddenBlessings = loadedWishes;
+        if (loadedRecipient) {
+          recipientName = loadedRecipient;
+          try { localStorage.setItem(STORAGE_RECIPIENT_KEY, recipientName); } catch (e) {}
+        }
+        document.getElementById('letterTo').textContent = `To：${recipientName}`;
+
         if (loadedTitle) {
           document.getElementById('titleText').textContent = loadedTitle;
           try { localStorage.setItem(STORAGE_TITLE_KEY, loadedTitle); } catch (e) {}
@@ -2284,6 +2409,20 @@
         setTimeout(() => wishInput.focus(), 50);
       });
 
+      function openRecipientModal() {
+        modalMode = 'recipient';
+        modalTitle.textContent = '💌 修改收件人称呼';
+        modalDesc.textContent = '会显示在左侧 To：后面，并实时保存';
+        wishInput.placeholder = '例如：我亲爱的朋友';
+        wishInput.value = recipientName;
+        wishSendBtn.textContent = '确认修改';
+        wishModal.classList.add('open');
+        setTimeout(() => wishInput.focus(), 50);
+      }
+
+      document.getElementById('letterTo').addEventListener('click', openRecipientModal);
+      document.getElementById('btnEditTo').addEventListener('click', openRecipientModal);
+
       document.getElementById('wishCancel').addEventListener('click', () => {
         wishModal.classList.remove('open');
       });
@@ -2299,6 +2438,12 @@
             if (isTreeOpenedForBlessings) closeTreeAndHide();
             spawnAbsorbingWishStars();
             showToast('✨ 祝福语已藏进圣诞树并实时保存！');
+          } else if (modalMode === 'recipient') {
+            recipientName = val;
+            document.getElementById('letterTo').textContent = `To：${recipientName}`;
+            try { localStorage.setItem(STORAGE_RECIPIENT_KEY, recipientName); } catch (e) {}
+            encodeStateToHash();
+            showToast('称呼已更新并实时保存');
           } else {
             document.getElementById('titleText').textContent = val;
             try { localStorage.setItem(STORAGE_TITLE_KEY, val); } catch (e) {}
