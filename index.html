@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3D 粒子圣诞树 · 终极典藏版 | Merry Christmas</title>
+  <title>3D 赛博粒子圣诞树 · 抖音同款典藏版 | Merry Christmas</title>
   <style>
     * {
       margin: 0;
@@ -15,7 +15,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #02030a;
+      background: #020612;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       color: #fff;
       user-select: none;
@@ -56,10 +56,10 @@
       font-size: clamp(1.45rem, 4vw, 2.75rem);
       font-weight: 800;
       letter-spacing: 0.14em;
-      background: linear-gradient(135deg, #fff6d1 0%, #ffd27d 45%, #ff9a76 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #8be9fd 50%, #ffd166 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(255, 210, 125, 0.35));
+      filter: drop-shadow(0 0 18px rgba(139, 233, 253, 0.35));
       margin-bottom: 4px;
       pointer-events: auto;
       cursor: pointer;
@@ -86,9 +86,9 @@
       border-radius: 999px;
       font-size: 12px;
       letter-spacing: 0.06em;
-      color: #ffe8a3;
-      background: rgba(255, 210, 125, 0.12);
-      border: 1px solid rgba(255, 210, 125, 0.28);
+      color: #cceeff;
+      background: rgba(139, 233, 253, 0.12);
+      border: 1px solid rgba(139, 233, 253, 0.28);
       backdrop-filter: blur(8px);
     }
 
@@ -106,6 +106,36 @@
       transform: translateY(-1px);
     }
 
+    .corner-sign {
+      position: fixed;
+      right: 28px;
+      bottom: 84px;
+      text-align: right;
+      pointer-events: none;
+      z-index: 8;
+      transition: opacity 0.4s ease;
+    }
+
+    .corner-sign.hidden {
+      opacity: 0;
+    }
+
+    .corner-sign .script-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3vw, 2.3rem);
+      color: rgba(240, 248, 255, 0.88);
+      text-shadow: 0 0 18px rgba(139, 233, 253, 0.55);
+      letter-spacing: 0.04em;
+    }
+
+    .corner-sign .sub-year {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: rgba(186, 230, 253, 0.6);
+      margin-top: 2px;
+    }
+
     .controls {
       position: fixed;
       bottom: 14px;
@@ -117,10 +147,10 @@
       align-items: center;
       gap: 6px;
       padding: 9px 13px;
-      background: rgba(12, 16, 32, 0.68);
+      background: rgba(8, 14, 30, 0.68);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(139, 233, 253, 0.18);
       border-radius: 24px;
       box-shadow: 0 12px 42px rgba(0, 0, 0, 0.55);
       z-index: 10;
@@ -157,10 +187,10 @@
     }
 
     .btn.active {
-      background: rgba(255, 210, 125, 0.24);
-      border-color: rgba(255, 210, 125, 0.72);
-      color: #ffeaa8;
-      box-shadow: 0 0 14px rgba(255, 210, 125, 0.28);
+      background: rgba(139, 233, 253, 0.22);
+      border-color: rgba(139, 233, 253, 0.72);
+      color: #e0f7ff;
+      box-shadow: 0 0 14px rgba(139, 233, 253, 0.26);
     }
 
     .divider {
@@ -217,11 +247,11 @@
       overflow-y: auto;
       padding: 22px 20px;
       border-radius: 24px;
-      background: rgba(10, 15, 32, 0.7);
+      background: rgba(10, 15, 32, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 216, 125, 0.42);
-      box-shadow: 0 0 60px rgba(255, 210, 125, 0.2), 0 20px 50px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(139, 233, 253, 0.42);
+      box-shadow: 0 0 60px rgba(139, 233, 253, 0.2), 0 20px 50px rgba(0, 0, 0, 0.6);
       text-align: center;
       z-index: 15;
       opacity: 0;
@@ -238,7 +268,7 @@
     .reveal-overlay h2 {
       font-size: 18px;
       letter-spacing: 0.1em;
-      color: #ffe8a3;
+      color: #e0f7ff;
       margin-bottom: 14px;
     }
 
@@ -257,7 +287,7 @@
       padding: 12px 14px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 216, 125, 0.22);
+      border: 1px solid rgba(139, 233, 253, 0.22);
       text-align: left;
       animation: fadeInUp 0.4s ease backwards;
     }
@@ -327,8 +357,8 @@
     .wish-card {
       width: 100%;
       max-width: 400px;
-      background: rgba(18, 24, 46, 0.95);
-      border: 1px solid rgba(255, 210, 125, 0.38);
+      background: rgba(14, 22, 44, 0.95);
+      border: 1px solid rgba(139, 233, 253, 0.38);
       border-radius: 20px;
       padding: 22px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
@@ -338,7 +368,7 @@
     .wish-card h2 {
       font-size: 18px;
       margin-bottom: 8px;
-      color: #ffe8a3;
+      color: #e0f7ff;
       letter-spacing: 0.08em;
     }
 
@@ -361,8 +391,8 @@
     }
 
     .wish-input:focus {
-      border-color: #ffd27d;
-      box-shadow: 0 0 12px rgba(255, 210, 125, 0.25);
+      border-color: #8be9fd;
+      box-shadow: 0 0 12px rgba(139, 233, 253, 0.25);
     }
 
     .wish-actions {
@@ -378,9 +408,9 @@
       transform: translate(-50%, -50%);
       padding: 10px 20px;
       border-radius: 999px;
-      background: rgba(18, 24, 46, 0.92);
-      border: 1px solid rgba(255, 210, 125, 0.5);
-      color: #ffe8a3;
+      background: rgba(14, 22, 44, 0.92);
+      border: 1px solid rgba(139, 233, 253, 0.5);
+      color: #e0f7ff;
       font-size: 13.5px;
       z-index: 30;
       opacity: 0;
@@ -398,12 +428,17 @@
 
   <header class="header" id="header">
     <h1 id="titleText" title="点击可自定义标题">MERRY CHRISTMAS</h1>
-    <p id="subtitleText">点树拆祝福 · 拖拽旋转 · 滚轮缩放 · 空格放烟花 · 支持声控律动</p>
+    <p id="subtitleText">抖音同款赛博冰晶风 · 点树拆祝福 · 拖拽旋转 · 滚轮缩放 · 空格放烟花</p>
     <div class="badges">
       <div class="countdown" id="countdown">🎄 计算圣诞倒计时中...</div>
       <button class="blessing-badge" id="blessingBadge">🎁 树里藏着 0 条祝福 · 点树拆开</button>
     </div>
   </header>
+
+  <div class="corner-sign" id="cornerSign">
+    <div class="script-title">Merry Christmas</div>
+    <div class="sub-year">圣诞快乐 · 2026</div>
+  </div>
 
   <div class="hint" id="hint">✨ 快捷键：Space 放烟花 · M 开关音乐 · H 隐藏界面 · 手机摇一摇有惊喜</div>
 
@@ -418,15 +453,16 @@
   </div>
 
   <div class="controls" id="controls">
-    <button class="btn active" data-theme="classic">经典金绿</button>
+    <button class="btn active" data-theme="icegold">赛博冰晶</button>
+    <button class="btn" data-theme="classic">经典金绿</button>
     <button class="btn" data-theme="cyber">赛博霓虹</button>
-    <button class="btn" data-theme="frost">冰雪极光</button>
     <button class="btn" data-theme="rose">玫瑰星云</button>
     <button class="btn" data-theme="rainbow">梦幻彩虹</button>
     <span class="divider"></span>
     <button class="btn active" id="btnShape">形态: 圣诞树</button>
     <button class="btn active" id="btnRotate">自动旋转</button>
     <button class="btn active" id="btnSnow">冰晶飘雪</button>
+    <button class="btn active" id="btnCodeBg">代码浪漫</button>
     <button class="btn active" id="btnAurora">极光流星</button>
     <button class="btn active" id="btnLanterns">许愿天灯</button>
     <button class="btn" id="btnFireworks">烟花秀</button>
@@ -463,13 +499,53 @@
       const STORAGE_WISHES_KEY = 'christmas_tree_hidden_wishes_v1';
       const STORAGE_TITLE_KEY = 'christmas_tree_custom_title_v1';
 
+      const CODE_SNIPPET = [
+        'const BAUBLES = ["#ffd166", "#38bdf8", "#e0ffff", "#0284c7"];',
+        'const FLAKE = { arms: 6, bloom: 18, glow: "rgba(139,233,253,0.8)" };',
+        '',
+        'function branchPoint(t, bend, r, a) {',
+        '  const y = -195 + t * 360 + bend * 26;',
+        '  const rad = (10 + t * 155) * r;',
+        '  return { x: Math.cos(a) * rad, y, z: Math.sin(a) * rad };',
+        '}',
+        '',
+        'function addNeedles(x, y, z, tx, ty, tz, tip, count) {',
+        '  for (let i = 0; i < count; i++) {',
+        '    const s = Math.random();',
+        '    parts.push({ x: x + tx * s, y: y + ty * s, z: z + tz * s, tip });',
+        '  }',
+        '}',
+        '',
+        'function growBranch(layer, angle, len) {',
+        '  const steps = Math.ceil(len * 18);',
+        '  for (let i = 0; i <= steps; i++) {',
+        '    const p = branchPoint(layer, (i / steps) ** 2, i / steps, angle);',
+        '    addNeedles(p.x, p.y, p.z, 6, 4, 6, i / steps > 0.72, 9);',
+        '  }',
+        '}'
+      ];
+
       const THEMES = {
+        icegold: {
+          bgTop: '#061529',
+          bgBottom: '#02050d',
+          aurora: ['rgba(139, 233, 253, 0.16)', 'rgba(56, 189, 248, 0.12)', 'rgba(255, 255, 255, 0.08)'],
+          foliage: ['#0c4a6e', '#0284c7', '#38bdf8', '#bae6fd', '#f0f9ff'],
+          ribbonColor: '#7dd3fc',
+          ribbonCore: '#ffffff',
+          ornaments: ['#ffd166', '#f59e0b', '#38bdf8', '#e0f2fe', '#c084fc'],
+          star: '#bae6fd',
+          trunk: '#1e3a5f',
+          ring: 'rgba(125, 211, 252, 0.45)',
+          titleGradient: 'linear-gradient(135deg, #ffffff 0%, #8be9fd 50%, #ffd166 100%)'
+        },
         classic: {
           bgTop: '#04091a',
           bgBottom: '#020309',
           aurora: ['rgba(20, 220, 140, 0.16)', 'rgba(255, 210, 100, 0.12)', 'rgba(60, 180, 255, 0.10)'],
-          foliage: ['#0f7a47', '#17a35e', '#26c975', '#68e39b'],
-          ribbon: ['#ffd86b', '#ffae42', '#fff1b8'],
+          foliage: ['#065f46', '#0f7a47', '#17a35e', '#26c975', '#a7f3d0'],
+          ribbonColor: '#ffd86b',
+          ribbonCore: '#fffbeb',
           ornaments: ['#ff4d5a', '#ffd166', '#4cc9f0', '#ffffff', '#ff9f1c'],
           star: '#ffe680',
           trunk: '#8d5524',
@@ -480,32 +556,22 @@
           bgTop: '#0a041c',
           bgBottom: '#030108',
           aurora: ['rgba(0, 245, 212, 0.18)', 'rgba(255, 0, 127, 0.14)', 'rgba(123, 44, 191, 0.14)'],
-          foliage: ['#00f5d4', '#00bbf9', '#7b2cbf', '#9b5de5'],
-          ribbon: ['#ff007f', '#00f5d4', '#fee440'],
+          foliage: ['#4c1d95', '#7b2cbf', '#00bbf9', '#00f5d4', '#e0f2fe'],
+          ribbonColor: '#ff007f',
+          ribbonCore: '#ffe4f2',
           ornaments: ['#ff007f', '#00f5d4', '#fee440', '#ffffff', '#f15bb5'],
           star: '#00f5d4',
           trunk: '#7b2cbf',
           ring: 'rgba(0, 245, 212, 0.45)',
           titleGradient: 'linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #ff007f 100%)'
         },
-        frost: {
-          bgTop: '#031126',
-          bgBottom: '#01050d',
-          aurora: ['rgba(144, 224, 239, 0.2)', 'rgba(72, 202, 228, 0.14)', 'rgba(255, 255, 255, 0.10)'],
-          foliage: ['#48cae4', '#90e0ef', '#ade8f4', '#caf0f8'],
-          ribbon: ['#ffffff', '#90e0ef', '#ffd166'],
-          ornaments: ['#ffffff', '#caf0f8', '#48cae4', '#ffd166', '#a2d2ff'],
-          star: '#e0fbfc',
-          trunk: '#5c7fa3',
-          ring: 'rgba(144, 224, 239, 0.45)',
-          titleGradient: 'linear-gradient(135deg, #ffffff 0%, #90e0ef 50%, #48cae4 100%)'
-        },
         rose: {
           bgTop: '#160514',
           bgBottom: '#060108',
           aurora: ['rgba(255, 117, 143, 0.18)', 'rgba(205, 180, 219, 0.14)', 'rgba(255, 209, 102, 0.10)'],
-          foliage: ['#ff758f', '#ff8fa3', '#ffb3c1', '#c9184a'],
-          ribbon: ['#ffe5ec', '#ffd166', '#ffccd5'],
+          foliage: ['#881337', '#e11d48', '#ff758f', '#ffb3c1', '#fff0f3'],
+          ribbonColor: '#ffccd5',
+          ribbonCore: '#ffffff',
           ornaments: ['#ffffff', '#ffd166', '#ff4d6d', '#ffccd5', '#cdb4db'],
           star: '#ffe5ec',
           trunk: '#800f2f',
@@ -517,7 +583,8 @@
           bgBottom: '#020208',
           aurora: ['rgba(255, 99, 132, 0.14)', 'rgba(54, 162, 235, 0.14)', 'rgba(75, 192, 192, 0.14)'],
           foliage: ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'],
-          ribbon: ['#ffffff', '#ffca3a', '#00f5d4', '#ff595e'],
+          ribbonColor: '#00f5d4',
+          ribbonCore: '#ffffff',
           ornaments: ['#ffffff', '#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#ff99c8'],
           star: '#fff3b0',
           trunk: '#b56576',
@@ -527,10 +594,11 @@
       };
 
       const THEME_ORDER = Object.keys(THEMES);
-      let currentTheme = 'classic';
+      let currentTheme = 'icegold';
       let shapeMode = 'tree'; // 'tree' | 'heart' | 'explode'
       let autoRotate = true;
       let snowEnabled = true;
+      let codeBgEnabled = true;
       let auroraEnabled = true;
       let lanternsEnabled = true;
       let fireworkShow = false;
@@ -540,18 +608,15 @@
       let height = 0;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      // Light-up ritual progress (0 = dark, 1 = fully lit from bottom to top)
       let lightUpProgress = 0;
       let lightUpDone = false;
 
-      // Audio reactive mic state
       let micActive = false;
       let micAnalyser = null;
       let micData = null;
       let micStream = null;
       let audioLevel = 0;
 
-      // Camera & interaction
       let rotY = 0;
       let rotX = 0.14;
       let targetRotX = 0.14;
@@ -566,6 +631,7 @@
       let hiddenBlessings = [];
 
       const treeParticles = [];
+      const ribbonSpine = [];
       const orbitalRing = [];
       const bgStars = [];
       const bokehLights = [];
@@ -762,7 +828,7 @@
 
       function addGiftBox(cx, cy, cz, size, boxColor, ribbonColor) {
         const half = size / 2;
-        const pts = 55;
+        const pts = 50;
         for (let i = 0; i < pts; i++) {
           const face = i % 5;
           let x = rand(-half, half);
@@ -778,7 +844,7 @@
           treeParticles.push({
             type: 'gift',
             ...makeMorphTargets(cx + x, cy + y, cz + z),
-            size: isRibbon ? 2.2 : 1.7,
+            size: isRibbon ? 2.1 : 1.6,
             color: isRibbon ? ribbonColor : boxColor,
             alpha: isRibbon ? 0.95 : 0.78,
             phase: rand(0, Math.PI * 2),
@@ -789,126 +855,165 @@
 
       function buildTree() {
         treeParticles.length = 0;
+        ribbonSpine.length = 0;
         orbitalRing.length = 0;
         const theme = THEMES[currentTheme];
-        const treeHeight = 360;
-        const topY = -195;
+        const treeHeight = 365;
+        const topY = -198;
 
-        const foliageCount = 2150;
-        for (let i = 0; i < foliageCount; i++) {
-          const t = Math.pow(Math.random(), 0.78);
-          const y = topY + t * treeHeight;
-          const tierWave = 1 + 0.15 * Math.sin(t * Math.PI * 10);
-          const maxR = (10 + t * 148) * tierWave;
-          const r = maxR * Math.pow(Math.random(), 0.42);
-          const angle = Math.random() * Math.PI * 2;
+        // 1. Real sweeping 3D pine boughs (Douyin cyber-tree signature structure)
+        const tiers = 14;
+        for (let tier = 0; tier < tiers; tier++) {
+          const t = (tier + 0.4) / tiers;
+          const baseY = topY + t * treeHeight;
+          const boughsInTier = Math.floor(6 + t * 9);
+          const tierMaxR = 14 + t * 152;
 
-          let color = pick(theme.foliage);
-          if (currentTheme === 'rainbow') {
-            const hue = (t * 320 + (angle * 180) / Math.PI) % 360;
-            color = `hsl(${hue.toFixed(0)}, 92%, 62%)`;
+          for (let b = 0; b < boughsInTier; b++) {
+            const angle = (b / boughsInTier) * Math.PI * 2 + tier * 0.65 + rand(-0.15, 0.15);
+            const boughLen = tierMaxR * rand(0.78, 1.06);
+            const steps = 12;
+
+            for (let s = 1; s <= steps; s++) {
+              const frac = s / steps;
+              const r = boughLen * frac;
+              // Drooping curve toward tip
+              const droop = Math.pow(frac, 1.65) * (12 + t * 24);
+              const bx = Math.cos(angle) * r;
+              const bz = Math.sin(angle) * r;
+              const by = baseY + droop;
+
+              // Pine needles clustering along the bough
+              const needles = Math.floor(5 + (1 - t * 0.3) * 5);
+              for (let n = 0; n < needles; n++) {
+                const spread = 5 + frac * 14;
+                const nx = bx + rand(-spread, spread);
+                const ny = by + rand(-spread * 0.55, spread * 0.55);
+                const nz = bz + rand(-spread, spread);
+
+                let color;
+                if (currentTheme === 'rainbow') {
+                  const hue = (t * 320 + (angle * 180) / Math.PI) % 360;
+                  color = `hsl(${hue.toFixed(0)}, 92%, ${frac > 0.72 ? 75 : 58}%)`;
+                } else {
+                  // Brighter frosty tips, deeper inner boughs
+                  const palette = theme.foliage;
+                  color = frac > 0.76
+                    ? palette[palette.length - 1]
+                    : (frac > 0.45 ? palette[Math.min(palette.length - 2, 2)] : palette[Math.floor(Math.random() * 2)]);
+                }
+
+                treeParticles.push({
+                  type: 'foliage',
+                  ...makeMorphTargets(nx, ny, nz),
+                  size: frac > 0.8 ? rand(1.3, 2.5) : rand(0.9, 2.0),
+                  color,
+                  alpha: frac > 0.75 ? rand(0.75, 1) : rand(0.42, 0.85),
+                  phase: rand(0, Math.PI * 2),
+                  speed: rand(1.4, 3.6)
+                });
+              }
+            }
           }
-
-          treeParticles.push({
-            type: 'foliage',
-            ...makeMorphTargets(Math.cos(angle) * r, y, Math.sin(angle) * r),
-            size: rand(1.1, 2.5),
-            color,
-            alpha: rand(0.48, 0.96),
-            phase: rand(0, Math.PI * 2),
-            speed: rand(1.2, 3.2)
-          });
         }
 
-        const ribbonCount = 500;
-        for (let s = 0; s < 2; s++) {
-          const offset = s * Math.PI;
-          for (let i = 0; i < ribbonCount / 2; i++) {
-            const t = i / (ribbonCount / 2);
-            const y = topY + 12 + t * (treeHeight - 16);
-            const r = 12 + t * 150;
-            const angle = t * Math.PI * 10 + offset;
-            const jitter = rand(-4, 4);
+        // 2. Continuous glowing 3D spiral ribbon spine + trailing sparkles
+        const ribbonSteps = 210;
+        for (let i = 0; i <= ribbonSteps; i++) {
+          const t = i / ribbonSteps;
+          const y = topY + 12 + t * (treeHeight - 10);
+          const r = 18 + t * 165;
+          const angle = t * Math.PI * 9.5;
+          const rx = Math.cos(angle) * r;
+          const rz = Math.sin(angle) * r;
+          ribbonSpine.push({ x: rx, y, z: rz });
 
+          // Fine trailing stardust around the neon ribbon
+          for (let k = 0; k < 2; k++) {
             treeParticles.push({
               type: 'ribbon',
-              ...makeMorphTargets(Math.cos(angle) * (r + jitter), y + rand(-3, 3), Math.sin(angle) * (r + jitter)),
-              size: rand(1.7, 3.2),
-              color: pick(theme.ribbon),
-              alpha: rand(0.75, 1),
+              ...makeMorphTargets(rx + rand(-7, 7), y + rand(-5, 5), rz + rand(-7, 7)),
+              size: rand(1.1, 2.2),
+              color: k === 0 ? theme.ribbonCore : theme.ribbonColor,
+              alpha: rand(0.65, 0.98),
               phase: rand(0, Math.PI * 2),
-              speed: rand(2, 4.6)
+              speed: rand(2.5, 4.8)
             });
           }
         }
 
-        const ornamentCount = 105;
+        // 3. 3D Shaded Metallic Baubles (Gold & Ice Blue / Theme Ornaments)
+        const ornamentCount = 72;
         for (let i = 0; i < ornamentCount; i++) {
-          const t = rand(0.08, 0.96);
-          const y = topY + t * treeHeight;
-          const r = (10 + t * 146) * rand(0.86, 1.03);
+          const t = rand(0.12, 0.94);
+          const y = topY + t * treeHeight + 10;
+          const r = (14 + t * 148) * rand(0.75, 0.98);
           const angle = Math.random() * Math.PI * 2;
 
           treeParticles.push({
             type: 'ornament',
             ...makeMorphTargets(Math.cos(angle) * r, y, Math.sin(angle) * r),
-            size: rand(3.2, 5.5),
+            size: rand(4.5, 7.6),
             color: pick(theme.ornaments),
             alpha: 1,
             phase: rand(0, Math.PI * 2),
-            speed: rand(1.6, 3.8)
+            speed: rand(1.4, 3.2)
           });
         }
 
-        const trunkCount = 170;
+        // 4. Tree trunk
+        const trunkCount = 150;
         for (let i = 0; i < trunkCount; i++) {
           const t = Math.random();
-          const y = topY + treeHeight + t * 52;
-          const r = rand(4, 22);
+          const y = topY + treeHeight + t * 48;
+          const r = rand(4, 20);
           const angle = Math.random() * Math.PI * 2;
 
           treeParticles.push({
             type: 'trunk',
             ...makeMorphTargets(Math.cos(angle) * r, y, Math.sin(angle) * r),
-            size: rand(1.5, 2.8),
+            size: rand(1.4, 2.6),
             color: theme.trunk,
-            alpha: rand(0.55, 0.9),
+            alpha: rand(0.5, 0.85),
             phase: rand(0, Math.PI * 2),
             speed: 1.5
           });
         }
 
-        const baseFloorY = topY + treeHeight + 50;
+        // 5. 3D Gift boxes
+        const baseFloorY = topY + treeHeight + 48;
         const gifts = [
-          { a: 0.4, d: 68, s: 28, c: '#e63946', r: '#ffd166' },
-          { a: 1.7, d: 78, s: 24, c: '#457b9d', r: '#ffffff' },
-          { a: 3.0, d: 64, s: 30, c: '#2a9d8f', r: '#ffd166' },
-          { a: 4.4, d: 76, s: 22, c: '#9b5de5', r: '#ffccd5' },
-          { a: 5.4, d: 58, s: 20, c: '#f4a261', r: '#ffffff' }
+          { a: 0.4, d: 72, s: 28, c: '#0284c7', r: '#ffd166' },
+          { a: 1.7, d: 82, s: 24, c: '#e63946', r: '#ffffff' },
+          { a: 3.0, d: 68, s: 30, c: '#38bdf8', r: '#ffd166' },
+          { a: 4.4, d: 78, s: 22, c: '#9b5de5', r: '#ffccd5' },
+          { a: 5.4, d: 60, s: 20, c: '#f59e0b', r: '#ffffff' }
         ];
         gifts.forEach((g) => {
           addGiftBox(Math.cos(g.a) * g.d, baseFloorY - g.s / 2, Math.sin(g.a) * g.d, g.s, g.c, g.r);
         });
 
-        const groundCount = 320;
+        // 6. Ground magic circle
+        const groundCount = 300;
         for (let i = 0; i < groundCount; i++) {
           const angle = Math.random() * Math.PI * 2;
           const onRing = i < 120;
-          const r = onRing ? rand(175, 186) : rand(30, 230);
+          const r = onRing ? rand(182, 194) : rand(30, 235);
           treeParticles.push({
             type: 'ground',
             ...makeMorphTargets(Math.cos(angle) * r, baseFloorY + 2 + rand(-2, 2), Math.sin(angle) * r),
-            size: onRing ? rand(1.5, 2.5) : rand(1.0, 2.1),
-            color: onRing ? theme.star : (i % 3 === 0 ? pick(theme.ribbon) : pick(theme.foliage)),
-            alpha: onRing ? rand(0.45, 0.85) : rand(0.18, 0.6),
+            size: onRing ? rand(1.4, 2.4) : rand(1.0, 2.0),
+            color: onRing ? theme.star : (i % 3 === 0 ? theme.ribbonColor : pick(theme.foliage)),
+            alpha: onRing ? rand(0.45, 0.85) : rand(0.18, 0.55),
             phase: rand(0, Math.PI * 2),
             speed: rand(1, 2.8)
           });
         }
 
+        // 7. Tilted orbital halo ring
         for (let i = 0; i < 140; i++) {
           const a = (i / 140) * Math.PI * 2;
-          const r = rand(185, 205);
+          const r = rand(192, 212);
           const tilt = 0.34;
           const x = Math.cos(a) * r;
           const z0 = Math.sin(a) * r;
@@ -917,7 +1022,7 @@
           orbitalRing.push({
             x, y, z,
             size: rand(1.1, 2.4),
-            color: pick(theme.ribbon),
+            color: theme.ribbonColor,
             phase: rand(0, Math.PI * 2)
           });
         }
@@ -1035,7 +1140,7 @@
         const theme = THEMES[currentTheme];
         const count = big ? 72 : 40;
         const baseColor = pick(theme.ornaments);
-        const secColor = pick(theme.ribbon);
+        const secColor = theme.ribbonColor;
 
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
@@ -1093,7 +1198,7 @@
             life: 1,
             decay: rand(0.025, 0.045),
             size: rand(1.2, 2.8),
-            color: pick(theme.ribbon)
+            color: i === 0 ? theme.ribbonCore : theme.ribbonColor
           });
         }
       }
@@ -1134,8 +1239,69 @@
         if (clientY < topScreenY || clientY > bottomScreenY) return false;
 
         const t = (clientY - topScreenY) / (bottomScreenY - topScreenY);
-        const halfWidth = (28 + t * 155) * unitScale;
+        const halfWidth = (28 + t * 165) * unitScale;
         return Math.abs(clientX - cx) <= halfWidth;
+      }
+
+      function drawCodeBackdrop() {
+        if (!codeBgEnabled || width < 640) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.font = '12px Consolas, "Courier New", monospace';
+        const startX = 28;
+        const startY = Math.max(115, height * 0.16);
+        for (let i = 0; i < CODE_SNIPPET.length; i++) {
+          const line = CODE_SNIPPET[i];
+          const y = startY + i * 19;
+          if (y > height - 120) break;
+          ctx.fillStyle = line.includes('function') || line.includes('const')
+            ? 'rgba(139, 233, 253, 0.17)'
+            : 'rgba(186, 230, 253, 0.11)';
+          ctx.fillText(line, startX, y);
+        }
+        ctx.restore();
+      }
+
+      function drawNeonRibbon(cx, cy, fov, time) {
+        if (shapeMode !== 'tree' || ribbonSpine.length < 2) return;
+        const theme = THEMES[currentTheme];
+        const maxIdx = Math.floor(ribbonSpine.length * Math.min(1, lightUpProgress * 1.05));
+        if (maxIdx < 2) return;
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        let prev = null;
+        for (let i = 0; i < maxIdx; i++) {
+          const pt = ribbonSpine[i];
+          const p = project(pt.x, pt.y, pt.z, fov, cx, cy);
+          if (p && prev) {
+            const isFront = p.depth < 620 / zoom;
+            const alpha = isFront ? 0.85 : 0.22;
+
+            // Outer neon halo
+            ctx.strokeStyle = theme.ribbonColor;
+            ctx.globalAlpha = alpha * 0.45;
+            ctx.lineWidth = Math.max(2.5, 7 * p.scale);
+            ctx.beginPath();
+            ctx.moveTo(prev.x, prev.y);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+
+            // Bright white core
+            ctx.strokeStyle = theme.ribbonCore;
+            ctx.globalAlpha = alpha;
+            ctx.lineWidth = Math.max(1, 2.4 * p.scale);
+            ctx.beginPath();
+            ctx.moveTo(prev.x, prev.y);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          }
+          prev = p;
+        }
+        ctx.restore();
       }
 
       function drawAurora(time) {
@@ -1171,7 +1337,7 @@
       function drawHorizonMountains() {
         ctx.save();
         ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = 'rgba(6, 10, 24, 0.72)';
+        ctx.fillStyle = 'rgba(4, 9, 22, 0.72)';
         ctx.beginPath();
         ctx.moveTo(0, height);
         ctx.lineTo(0, height * 0.86);
@@ -1249,7 +1415,7 @@
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(rot);
-        ctx.strokeStyle = `rgba(230, 246, 255, ${alpha.toFixed(2)})`;
+        ctx.strokeStyle = `rgba(220, 246, 255, ${alpha.toFixed(2)})`;
         ctx.lineWidth = 1.2;
         for (let i = 0; i < 6; i++) {
           ctx.rotate(Math.PI / 3);
@@ -1279,20 +1445,21 @@
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
 
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rOuter * 4.4);
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rOuter * 4.8);
         grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.2, theme.star);
+        grad.addColorStop(0.22, theme.star);
         grad.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, rOuter * 4.4, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, rOuter * 4.8, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(255, 250, 220, 0.58)';
-        ctx.lineWidth = Math.max(1, 1.8 * p.scale);
+        // Sharp starburst flare rays (Douyin style)
+        ctx.strokeStyle = 'rgba(235, 250, 255, 0.72)';
+        ctx.lineWidth = Math.max(1, 2.0 * p.scale);
         for (let i = 0; i < 4; i++) {
-          const a = (i * Math.PI) / 4 + time * 0.35;
-          const rayLen = (i % 2 === 0 ? 50 : 32) * p.scale * pulse;
+          const a = (i * Math.PI) / 4 + time * 0.22;
+          const rayLen = (i % 2 === 0 ? 64 : 40) * p.scale * pulse;
           ctx.beginPath();
           ctx.moveTo(p.x - Math.cos(a) * rayLen, p.y - Math.sin(a) * rayLen);
           ctx.lineTo(p.x + Math.cos(a) * rayLen, p.y + Math.sin(a) * rayLen);
@@ -1301,7 +1468,7 @@
 
         ctx.translate(p.x, p.y);
         ctx.rotate(Math.sin(time * 1.1) * 0.14);
-        ctx.fillStyle = '#fffdf2';
+        ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         for (let i = 0; i < 10; i++) {
           const r = i % 2 === 0 ? rOuter : rInner;
@@ -1358,7 +1525,6 @@
       function animate(now) {
         const time = now * 0.001;
 
-        // Party mode: cycle themes & boost spin
         if (partyMode && now - lastPartySwitch > 2400) {
           lastPartySwitch = now;
           const idx = (THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length;
@@ -1367,7 +1533,6 @@
 
         const theme = THEMES[currentTheme];
 
-        // Light-up ritual progression
         if (!lightUpDone) {
           lightUpProgress += 0.012;
           if (lightUpProgress >= 1) {
@@ -1377,7 +1542,6 @@
           }
         }
 
-        // Mic audio reactive level
         if (micActive && micAnalyser && micData) {
           micAnalyser.getByteFrequencyData(micData);
           let sum = 0;
@@ -1410,6 +1574,8 @@
         ctx.globalCompositeOperation = 'source-over';
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
+
+        drawCodeBackdrop();
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
@@ -1497,39 +1663,22 @@
         projected.sort((a, b) => b.p.depth - a.p.depth);
 
         const beatScale = 1 + audioLevel * 0.55;
+
+        // Render foliage/ribbon/trunk/gifts with additive glow
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         for (let i = 0; i < projected.length; i++) {
           const { pt, p } = projected[i];
+          if (pt.type === 'ornament') continue;
           const twinkle = 0.65 + 0.35 * Math.sin(time * pt.speed + pt.phase);
           const radius = Math.max(0.6, pt.size * p.scale * beatScale);
           ctx.globalAlpha = Math.min(1, pt.alpha * twinkle * (1 + audioLevel * 0.35));
-
-          if (pt.type === 'ornament') {
-            ctx.fillStyle = shapeMode === 'heart' ? '#ff4d6d' : pt.color;
-            ctx.globalAlpha = 0.22 * twinkle;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, radius * 2.2, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.globalAlpha = 0.96 * twinkle;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.globalAlpha = 0.78 * twinkle;
-            ctx.beginPath();
-            ctx.arc(p.x - radius * 0.28, p.y - radius * 0.28, radius * 0.32, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillStyle = shapeMode === 'heart' && pt.type === 'foliage'
-              ? (i % 2 === 0 ? '#ff4d6d' : '#ff8fa3')
-              : pt.color;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.fillStyle = shapeMode === 'heart' && pt.type === 'foliage'
+            ? (i % 2 === 0 ? '#ff4d6d' : '#ff8fa3')
+            : pt.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+          ctx.fill();
         }
 
         if (shapeMode === 'tree' && lightUpProgress > 0.5) {
@@ -1543,6 +1692,32 @@
             ctx.arc(p.x, p.y, o.size * p.scale * beatScale, 0, Math.PI * 2);
             ctx.fill();
           }
+        }
+        ctx.restore();
+
+        // Continuous neon spiral ribbon
+        drawNeonRibbon(cx, cy, fov, time);
+
+        // Render 3D metallic shaded baubles with source-over + specular highlight
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        for (let i = 0; i < projected.length; i++) {
+          const { pt, p } = projected[i];
+          if (pt.type !== 'ornament') continue;
+          const radius = Math.max(2.2, pt.size * p.scale * (1 + audioLevel * 0.25));
+          const baseCol = shapeMode === 'heart' ? '#ff4d6d' : pt.color;
+          const grad = ctx.createRadialGradient(
+            p.x - radius * 0.32, p.y - radius * 0.32, radius * 0.1,
+            p.x, p.y, radius
+          );
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.28, baseCol);
+          grad.addColorStop(1, '#091124');
+          ctx.globalAlpha = 0.96;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+          ctx.fill();
         }
         ctx.restore();
 
@@ -1703,7 +1878,6 @@
         requestAnimationFrame(animate);
       }
 
-      // Pointer events
       canvas.addEventListener('pointerdown', (e) => {
         isDragging = true;
         lastPointerX = e.clientX;
@@ -1783,6 +1957,12 @@
         btnSnow.classList.toggle('active', snowEnabled);
       });
 
+      const btnCodeBg = document.getElementById('btnCodeBg');
+      btnCodeBg.addEventListener('click', () => {
+        codeBgEnabled = !codeBgEnabled;
+        btnCodeBg.classList.toggle('active', codeBgEnabled);
+      });
+
       const btnAurora = document.getElementById('btnAurora');
       btnAurora.addEventListener('click', () => {
         auroraEnabled = !auroraEnabled;
@@ -1815,7 +1995,6 @@
         }
       });
 
-      // Audio reactive mic toggle
       const btnMic = document.getElementById('btnMic');
       btnMic.addEventListener('click', async () => {
         if (micActive) {
@@ -1857,9 +2036,9 @@
         showToast('📸 已保存高清截图');
       });
 
-      // Hide/show UI
       const header = document.getElementById('header');
       const controls = document.getElementById('controls');
+      const cornerSign = document.getElementById('cornerSign');
       const hint = document.getElementById('hint');
       const btnHide = document.getElementById('btnHide');
       const btnShow = document.getElementById('btnShow');
@@ -1867,6 +2046,7 @@
       function toggleUI(hide) {
         header.classList.toggle('hidden', hide);
         controls.classList.toggle('hidden', hide);
+        cornerSign.classList.toggle('hidden', hide);
         if (hide) hint.classList.add('hidden');
         btnShow.classList.toggle('visible', hide);
       }
@@ -1874,7 +2054,6 @@
       btnHide.addEventListener('click', () => toggleUI(true));
       btnShow.addEventListener('click', () => toggleUI(false));
 
-      // Blessing overlay & modal
       const wishModal = document.getElementById('wishModal');
       const wishInput = document.getElementById('wishInput');
       const modalTitle = document.getElementById('modalTitle');
@@ -1954,7 +2133,6 @@
         if (e.key === 'Enter') submitModal();
       });
 
-      // Keyboard shortcuts
       window.addEventListener('keydown', (e) => {
         if (wishModal.classList.contains('open')) return;
         if (e.key === 'Escape' && isTreeOpenedForBlessings) {
@@ -1969,7 +2147,6 @@
         }
       });
 
-      // Mobile shake to trigger fireworks
       let lastShake = 0;
       window.addEventListener('devicemotion', (e) => {
         const acc = e.accelerationIncludingGravity;
@@ -1981,7 +2158,6 @@
         }
       });
 
-      // Music box
       let audioCtx = null;
       let musicPlaying = false;
       let musicTimer = null;
