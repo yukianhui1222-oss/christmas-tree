@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3D 粒子圣诞树 · 豪华特效版 | Merry Christmas</title>
+  <title>3D 粒子圣诞树 · 究极梦幻版 | Merry Christmas</title>
   <style>
     * {
       margin: 0;
@@ -36,15 +36,15 @@
 
     .header {
       position: fixed;
-      top: 22px;
+      top: 18px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
-      pointer-events: none;
       z-index: 10;
       transition: opacity 0.4s ease, transform 0.4s ease;
-      width: 90%;
-      max-width: 720px;
+      width: 92%;
+      max-width: 760px;
+      pointer-events: none;
     }
 
     .header.hidden {
@@ -53,34 +53,50 @@
     }
 
     .header h1 {
-      font-size: clamp(1.55rem, 4.2vw, 2.9rem);
+      font-size: clamp(1.5rem, 4vw, 2.85rem);
       font-weight: 800;
       letter-spacing: 0.14em;
       background: linear-gradient(135deg, #fff6d1 0%, #ffd27d 45%, #ff9a76 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 18px rgba(255, 210, 125, 0.35));
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      pointer-events: auto;
+      cursor: pointer;
+      display: inline-block;
     }
 
     .header p {
-      font-size: clamp(0.75rem, 1.8vw, 0.92rem);
-      color: rgba(255, 255, 255, 0.7);
-      letter-spacing: 0.16em;
+      font-size: clamp(0.72rem, 1.7vw, 0.9rem);
+      color: rgba(255, 255, 255, 0.68);
+      letter-spacing: 0.14em;
+    }
+
+    .countdown {
+      margin-top: 6px;
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #ffe8a3;
+      background: rgba(255, 210, 125, 0.12);
+      border: 1px solid rgba(255, 210, 125, 0.28);
+      backdrop-filter: blur(8px);
     }
 
     .controls {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 10px 14px;
-      background: rgba(12, 16, 32, 0.62);
+      background: rgba(12, 16, 32, 0.64);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -102,7 +118,7 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       background: rgba(255, 255, 255, 0.07);
       color: rgba(255, 255, 255, 0.9);
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12.5px;
       cursor: pointer;
@@ -154,7 +170,7 @@
 
     .hint {
       position: fixed;
-      bottom: 92px;
+      bottom: 108px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 12px;
@@ -173,7 +189,7 @@
     .wish-modal {
       position: fixed;
       inset: 0;
-      background: rgba(2, 4, 12, 0.65);
+      background: rgba(2, 4, 12, 0.68);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -188,9 +204,9 @@
 
     .wish-card {
       width: 100%;
-      max-width: 380px;
-      background: rgba(18, 24, 46, 0.92);
-      border: 1px solid rgba(255, 210, 125, 0.35);
+      max-width: 390px;
+      background: rgba(18, 24, 46, 0.94);
+      border: 1px solid rgba(255, 210, 125, 0.38);
       border-radius: 20px;
       padding: 22px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
@@ -238,11 +254,12 @@
   <canvas id="scene"></canvas>
 
   <header class="header" id="header">
-    <h1 id="titleText">MERRY CHRISTMAS</h1>
+    <h1 id="titleText" title="点击可自定义标题">MERRY CHRISTMAS</h1>
     <p id="subtitleText">拖拽旋转 · 滚轮缩放 · 点击绽放烟花 · 划过留下星尘</p>
+    <div class="countdown" id="countdown">🎄 计算圣诞倒计时中...</div>
   </header>
 
-  <div class="hint" id="hint">✨ 点击屏幕任意位置放烟花，或点击下方「许愿」放飞祝福</div>
+  <div class="hint" id="hint">✨ 点击标题可改字 · 点击「形态切换」可变成 3D 爱心或星海</div>
 
   <div class="controls" id="controls">
     <button class="btn active" data-theme="classic">经典金绿</button>
@@ -251,12 +268,14 @@
     <button class="btn" data-theme="rose">玫瑰星云</button>
     <button class="btn" data-theme="rainbow">梦幻彩虹</button>
     <span class="divider"></span>
+    <button class="btn active" id="btnShape">形态: 圣诞树</button>
     <button class="btn active" id="btnRotate">自动旋转</button>
-    <button class="btn active" id="btnSnow">飘雪</button>
+    <button class="btn active" id="btnSnow">冰晶飘雪</button>
     <button class="btn active" id="btnAurora">极光流星</button>
     <button class="btn" id="btnFireworks">烟花秀</button>
     <button class="btn" id="btnMusic">八音盒</button>
     <button class="btn" id="btnWish">✨ 许愿</button>
+    <button class="btn" id="btnSnap">📸 拍照</button>
     <button class="btn" id="btnHide">隐藏界面</button>
   </div>
 
@@ -264,12 +283,12 @@
 
   <div class="wish-modal" id="wishModal">
     <div class="wish-card">
-      <h2>✨ 写下你的圣诞愿望</h2>
-      <p>愿望将化作发光星语，在圣诞树旁缓缓升起</p>
+      <h2 id="modalTitle">✨ 写下你的圣诞愿望</h2>
+      <p id="modalDesc">愿望将化作发光星语，在圣诞树旁缓缓升起</p>
       <input type="text" class="wish-input" id="wishInput" maxlength="28" placeholder="例如：平安喜乐，万事胜意 🎄" />
       <div class="wish-actions">
         <button class="btn" id="wishCancel">取消</button>
-        <button class="btn active" id="wishSend">放飞愿望</button>
+        <button class="btn active" id="wishSend">确认</button>
       </div>
     </div>
   </div>
@@ -343,6 +362,7 @@
       };
 
       let currentTheme = 'classic';
+      let shapeMode = 'tree'; // 'tree' | 'heart' | 'explode'
       let autoRotate = true;
       let snowEnabled = true;
       let auroraEnabled = true;
@@ -365,8 +385,11 @@
 
       // Scene collections
       const treeParticles = [];
+      const orbitalRing = [];
       const bgStars = [];
+      const bokehLights = [];
       const snowParticles = [];
+      const crystalSnowflakes = [];
       const fireflies = [];
       const shootingStars = [];
       const bursts = [];
@@ -374,9 +397,7 @@
       const floatingWishes = [];
       const shockwaves = [];
 
-      // Santa sleigh cruise state
       let santaX = -0.25;
-      let santaTimer = 0;
 
       function resize() {
         width = window.innerWidth;
@@ -393,6 +414,30 @@
 
       function pick(arr) {
         return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function makeMorphTargets(tx, ty, tz) {
+        // Exploded galaxy target
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(rand(-1, 1));
+        const rad = rand(120, 420);
+        const ex = rad * Math.sin(phi) * Math.cos(theta);
+        const ey = rad * Math.sin(phi) * Math.sin(theta) * 0.72;
+        const ez = rad * Math.cos(phi);
+
+        // 3D Heart target
+        const t = Math.random() * Math.PI * 2;
+        const scale = 9.5 * Math.pow(Math.random(), 0.25);
+        const hx = scale * 16 * Math.pow(Math.sin(t), 3);
+        const hy = -scale * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) - 20;
+        const hz = rand(-42, 42) * Math.sin(t);
+
+        return {
+          x: tx, y: ty, z: tz,
+          tx, ty, tz,
+          ex, ey, ez,
+          hx, hy, hz
+        };
       }
 
       function addGiftBox(cx, cy, cz, size, boxColor, ribbonColor) {
@@ -412,9 +457,7 @@
           const isRibbon = Math.abs(x) < size * 0.16 || Math.abs(z) < size * 0.16 || y < -half + 2.5;
           treeParticles.push({
             type: 'gift',
-            x: cx + x,
-            y: cy + y,
-            z: cz + z,
+            ...makeMorphTargets(cx + x, cy + y, cz + z),
             size: isRibbon ? 2.2 : 1.7,
             color: isRibbon ? ribbonColor : boxColor,
             alpha: isRibbon ? 0.95 : 0.78,
@@ -426,12 +469,13 @@
 
       function buildTree() {
         treeParticles.length = 0;
+        orbitalRing.length = 0;
         const theme = THEMES[currentTheme];
         const treeHeight = 360;
         const topY = -195;
 
         // 1. Foliage particles
-        const foliageCount = 2100;
+        const foliageCount = 2150;
         for (let i = 0; i < foliageCount; i++) {
           const t = Math.pow(Math.random(), 0.78);
           const y = topY + t * treeHeight;
@@ -448,9 +492,7 @@
 
           treeParticles.push({
             type: 'foliage',
-            x: Math.cos(angle) * r,
-            y,
-            z: Math.sin(angle) * r,
+            ...makeMorphTargets(Math.cos(angle) * r, y, Math.sin(angle) * r),
             size: rand(1.1, 2.5),
             color,
             alpha: rand(0.48, 0.96),
@@ -472,9 +514,7 @@
 
             treeParticles.push({
               type: 'ribbon',
-              x: Math.cos(angle) * (r + jitter),
-              y: y + rand(-3, 3),
-              z: Math.sin(angle) * (r + jitter),
+              ...makeMorphTargets(Math.cos(angle) * (r + jitter), y + rand(-3, 3), Math.sin(angle) * (r + jitter)),
               size: rand(1.7, 3.2),
               color: pick(theme.ribbon),
               alpha: rand(0.75, 1),
@@ -494,9 +534,7 @@
 
           treeParticles.push({
             type: 'ornament',
-            x: Math.cos(angle) * r,
-            y,
-            z: Math.sin(angle) * r,
+            ...makeMorphTargets(Math.cos(angle) * r, y, Math.sin(angle) * r),
             size: rand(3.2, 5.5),
             color: pick(theme.ornaments),
             alpha: 1,
@@ -515,9 +553,7 @@
 
           treeParticles.push({
             type: 'trunk',
-            x: Math.cos(angle) * r,
-            y,
-            z: Math.sin(angle) * r,
+            ...makeMorphTargets(Math.cos(angle) * r, y, Math.sin(angle) * r),
             size: rand(1.5, 2.8),
             color: theme.trunk,
             alpha: rand(0.55, 0.9),
@@ -526,7 +562,7 @@
           });
         }
 
-        // 5. 3D Gift boxes under the tree
+        // 5. 3D Gift boxes
         const baseFloorY = topY + treeHeight + 50;
         const gifts = [
           { a: 0.4, d: 68, s: 28, c: '#e63946', r: '#ffd166' },
@@ -536,17 +572,10 @@
           { a: 5.4, d: 58, s: 20, c: '#f4a261', r: '#ffffff' }
         ];
         gifts.forEach((g) => {
-          addGiftBox(
-            Math.cos(g.a) * g.d,
-            baseFloorY - g.s / 2,
-            Math.sin(g.a) * g.d,
-            g.s,
-            g.c,
-            g.r
-          );
+          addGiftBox(Math.cos(g.a) * g.d, baseFloorY - g.s / 2, Math.sin(g.a) * g.d, g.s, g.c, g.r);
         });
 
-        // 6. Base ground magic circle & stardust
+        // 6. Ground magic circle
         const groundCount = 320;
         for (let i = 0; i < groundCount; i++) {
           const angle = Math.random() * Math.PI * 2;
@@ -554,14 +583,29 @@
           const r = onRing ? rand(175, 186) : rand(30, 230);
           treeParticles.push({
             type: 'ground',
-            x: Math.cos(angle) * r,
-            y: baseFloorY + 2 + rand(-2, 2),
-            z: Math.sin(angle) * r,
+            ...makeMorphTargets(Math.cos(angle) * r, baseFloorY + 2 + rand(-2, 2), Math.sin(angle) * r),
             size: onRing ? rand(1.5, 2.5) : rand(1.0, 2.1),
             color: onRing ? theme.star : (i % 3 === 0 ? pick(theme.ribbon) : pick(theme.foliage)),
             alpha: onRing ? rand(0.45, 0.85) : rand(0.18, 0.6),
             phase: rand(0, Math.PI * 2),
             speed: rand(1, 2.8)
+          });
+        }
+
+        // 7. Tilted orbital halo ring around the tree
+        for (let i = 0; i < 140; i++) {
+          const a = (i / 140) * Math.PI * 2;
+          const r = rand(185, 205);
+          const tilt = 0.34;
+          const x = Math.cos(a) * r;
+          const z0 = Math.sin(a) * r;
+          const y = z0 * Math.sin(tilt) - 20;
+          const z = z0 * Math.cos(tilt);
+          orbitalRing.push({
+            x, y, z,
+            size: rand(1.1, 2.4),
+            color: pick(theme.ribbon),
+            phase: rand(0, Math.PI * 2)
           });
         }
       }
@@ -578,11 +622,24 @@
             speed: rand(0.8, 2.8)
           });
         }
+
+        bokehLights.length = 0;
+        for (let i = 0; i < 22; i++) {
+          bokehLights.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: rand(22, 65),
+            vx: rand(-0.00015, 0.00015),
+            vy: rand(-0.00015, 0.00015),
+            alpha: rand(0.03, 0.08),
+            phase: rand(0, Math.PI * 2)
+          });
+        }
       }
 
       function initSnow() {
         snowParticles.length = 0;
-        for (let i = 0; i < 190; i++) {
+        for (let i = 0; i < 180; i++) {
           snowParticles.push({
             x: rand(-440, 440),
             y: rand(-350, 320),
@@ -595,14 +652,29 @@
             alpha: rand(0.35, 0.88)
           });
         }
+
+        // Foreground rotating 6-point crystal snowflakes
+        crystalSnowflakes.length = 0;
+        for (let i = 0; i < 28; i++) {
+          crystalSnowflakes.push({
+            x: Math.random(),
+            y: Math.random(),
+            size: rand(6, 13),
+            vy: rand(0.0007, 0.0016),
+            vx: rand(-0.0003, 0.0003),
+            rot: rand(0, Math.PI * 2),
+            vRot: rand(-0.015, 0.015),
+            alpha: rand(0.28, 0.65)
+          });
+        }
       }
 
       function initFireflies() {
         fireflies.length = 0;
-        for (let i = 0; i < 55; i++) {
+        for (let i = 0; i < 60; i++) {
           fireflies.push({
             angle: rand(0, Math.PI * 2),
-            radius: rand(60, 200),
+            radius: rand(60, 210),
             y: rand(-200, 220),
             vy: rand(-0.55, -0.2),
             angularVel: rand(0.008, 0.022) * (Math.random() < 0.5 ? 1 : -1),
@@ -627,15 +699,21 @@
         });
       }
 
+      function playSparkleChime() {
+        if (!musicPlaying || !audioCtx) return;
+        const notes = [880, 1046.5, 1174.66, 1318.5, 1567.98];
+        playTone(pick(notes), 0.25, 0.045, 'sine');
+      }
+
       function spawnFirework(screenX, screenY, big = true) {
         const theme = THEMES[currentTheme];
-        const count = big ? 68 : 38;
+        const count = big ? 72 : 40;
         const baseColor = pick(theme.ornaments);
         const secColor = pick(theme.ribbon);
 
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const speed = rand(1.4, big ? 7.2 : 4.8);
+          const speed = rand(1.4, big ? 7.4 : 4.8);
           bursts.push({
             x: screenX,
             y: screenY,
@@ -645,7 +723,7 @@
             vy: Math.sin(angle) * speed - rand(0.4, 1.8),
             life: 1,
             decay: rand(0.012, 0.024),
-            size: rand(1.6, 3.5),
+            size: rand(1.6, 3.6),
             color: i % 3 === 0 ? secColor : (i % 3 === 1 ? baseColor : pick(theme.ornaments))
           });
         }
@@ -655,11 +733,12 @@
             x: screenX,
             y: screenY,
             r: 4,
-            maxR: rand(55, 95),
+            maxR: rand(60, 105),
             life: 1,
             color: baseColor
           });
         }
+        playSparkleChime();
       }
 
       function spawnTrail(x, y) {
@@ -722,13 +801,11 @@
         const theme = THEMES[currentTheme];
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-
         for (let b = 0; b < 3; b++) {
-          const grad = ctx.createLinearGradient(0, height * 0.04, 0, height * 0.42);
+          const grad = ctx.createLinearGradient(0, height * 0.04, 0, height * 0.44);
           grad.addColorStop(0, 'rgba(0,0,0,0)');
           grad.addColorStop(0.5, theme.aurora[b % theme.aurora.length]);
           grad.addColorStop(1, 'rgba(0,0,0,0)');
-
           ctx.fillStyle = grad;
           ctx.beginPath();
           const baseY = height * (0.14 + b * 0.06);
@@ -738,7 +815,7 @@
               + Math.cos(x * 0.009 - time * 0.3) * 16;
             ctx.lineTo(x, baseY + wave);
           }
-          ctx.lineTo(width, baseY + 130);
+          ctx.lineTo(width, baseY + 135);
           for (let x = width; x >= 0; x -= 40) {
             const wave = Math.sin(x * 0.004 + time * (0.45 + b * 0.15) + b * 2) * 32;
             ctx.lineTo(x, baseY + 110 + wave);
@@ -749,13 +826,28 @@
         ctx.restore();
       }
 
+      function drawHorizonMountains(theme) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = 'rgba(6, 10, 24, 0.72)';
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        ctx.lineTo(0, height * 0.86);
+        const peaks = [0.12, 0.25, 0.38, 0.52, 0.68, 0.82, 0.94, 1.0];
+        const heights = [0.79, 0.85, 0.76, 0.84, 0.78, 0.86, 0.80, 0.87];
+        for (let i = 0; i < peaks.length; i++) {
+          ctx.lineTo(width * peaks[i], height * heights[i]);
+        }
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
       function drawSantaSleigh(time) {
         if (!auroraEnabled) return;
-        santaTimer += 1;
         santaX += 0.0012;
-        if (santaX > 1.25) {
-          santaX = -0.35;
-        }
+        if (santaX > 1.25) santaX = -0.35;
         if (santaX < -0.2 || santaX > 1.2) return;
 
         const sx = santaX * width;
@@ -763,25 +855,43 @@
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        // Sparkle trail behind sleigh
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < 18; i++) {
           const tx = sx - i * 8;
           const ty = sy + Math.sin(time * 6 + i) * 3 + i * 0.4;
-          const a = (1 - i / 16) * 0.55;
+          const a = (1 - i / 18) * 0.6;
           ctx.fillStyle = `rgba(255, 224, 130, ${a.toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(tx, ty, (1 - i / 18) * 2.5, 0, Math.PI * 2);
+          ctx.arc(tx, ty, (1 - i / 20) * 2.6, 0, Math.PI * 2);
           ctx.fill();
         }
-
-        // Tiny glowing sleigh + reindeer dots
-        ctx.fillStyle = 'rgba(255, 240, 190, 0.85)';
+        ctx.fillStyle = 'rgba(255, 240, 190, 0.9)';
         ctx.font = '18px sans-serif';
         ctx.fillText('🦌🦌🛷', sx, sy + 5);
         ctx.restore();
       }
 
+      function drawCrystalSnowflake(x, y, size, rot, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.strokeStyle = `rgba(230, 246, 255, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < 6; i++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -size);
+          ctx.moveTo(0, -size * 0.55);
+          ctx.lineTo(-size * 0.25, -size * 0.78);
+          ctx.moveTo(0, -size * 0.55);
+          ctx.lineTo(size * 0.25, -size * 0.78);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       function drawTopStar(cx, cy, fov, time) {
+        if (shapeMode !== 'tree') return;
         const theme = THEMES[currentTheme];
         const p = project(0, -214, 0, fov, cx, cy);
         if (!p) return;
@@ -793,29 +903,26 @@
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
 
-        // Volumetric halo
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rOuter * 4.2);
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rOuter * 4.4);
         grad.addColorStop(0, '#ffffff');
         grad.addColorStop(0.2, theme.star);
         grad.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, rOuter * 4.2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, rOuter * 4.4, 0, Math.PI * 2);
         ctx.fill();
 
-        // Cross lens flare rays
-        ctx.strokeStyle = 'rgba(255, 250, 220, 0.55)';
+        ctx.strokeStyle = 'rgba(255, 250, 220, 0.58)';
         ctx.lineWidth = Math.max(1, 1.8 * p.scale);
         for (let i = 0; i < 4; i++) {
           const a = (i * Math.PI) / 4 + time * 0.35;
-          const rayLen = (i % 2 === 0 ? 48 : 30) * p.scale * pulse;
+          const rayLen = (i % 2 === 0 ? 50 : 32) * p.scale * pulse;
           ctx.beginPath();
           ctx.moveTo(p.x - Math.cos(a) * rayLen, p.y - Math.sin(a) * rayLen);
           ctx.lineTo(p.x + Math.cos(a) * rayLen, p.y + Math.sin(a) * rayLen);
           ctx.stroke();
         }
 
-        // 5-pointed star
         ctx.translate(p.x, p.y);
         ctx.rotate(Math.sin(time * 1.1) * 0.14);
         ctx.fillStyle = '#fffdf2';
@@ -832,25 +939,43 @@
       }
 
       function drawGroundPulse(cx, cy, fov, time) {
+        if (shapeMode !== 'tree') return;
         const theme = THEMES[currentTheme];
-        const baseFloorY = 217;
-        const pCenter = project(0, baseFloorY, 0, fov, cx, cy);
+        const pCenter = project(0, 217, 0, fov, cx, cy);
         if (!pCenter) return;
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         for (let w = 0; w < 2; w++) {
           const prog = ((time * 0.35 + w * 0.5) % 1);
-          const radius = (40 + prog * 210) * pCenter.scale;
-          const alpha = (1 - prog) * 0.4;
+          const radius = (40 + prog * 215) * pCenter.scale;
           ctx.strokeStyle = theme.ring;
-          ctx.globalAlpha = alpha;
+          ctx.globalAlpha = (1 - prog) * 0.42;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.ellipse(pCenter.x, pCenter.y, radius, radius * Math.max(0.18, Math.abs(Math.sin(rotX)) * 0.9), 0, 0, Math.PI * 2);
           ctx.stroke();
         }
         ctx.restore();
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        let year = now.getFullYear();
+        const xmas = new Date(year, 11, 25, 0, 0, 0);
+        if (now.getMonth() === 11 && now.getDate() === 25) {
+          document.getElementById('countdown').textContent = '🎄 今天就是圣诞节！Merry Christmas!';
+          return;
+        }
+        if (now > xmas) {
+          xmas.setFullYear(year + 1);
+        }
+        const diff = xmas - now;
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('countdown').textContent = `🎄 距离圣诞节还有 ${d} 天 ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       }
 
       let lastAutoFirework = 0;
@@ -882,8 +1007,24 @@
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
 
-        // Aurora
+        // Soft ambient bokeh orbs
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < bokehLights.length; i++) {
+          const bk = bokehLights[i];
+          bk.x = (bk.x + bk.vx + 1) % 1;
+          bk.y = (bk.y + bk.vy + 1) % 1;
+          const pulse = 0.6 + 0.4 * Math.sin(time * 0.8 + bk.phase);
+          ctx.fillStyle = theme.ornaments[i % theme.ornaments.length];
+          ctx.globalAlpha = bk.alpha * pulse;
+          ctx.beginPath();
+          ctx.arc(bk.x * width, bk.y * height, bk.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
         drawAurora(time);
+        drawHorizonMountains(theme);
 
         // Background twinkling stars
         for (let i = 0; i < bgStars.length; i++) {
@@ -896,9 +1037,7 @@
         }
 
         // Shooting stars
-        if (auroraEnabled && Math.random() < 0.012) {
-          spawnShootingStar();
-        }
+        if (auroraEnabled && Math.random() < 0.014) spawnShootingStar();
         if (shootingStars.length > 0) {
           ctx.save();
           ctx.globalCompositeOperation = 'lighter';
@@ -927,21 +1066,27 @@
           ctx.restore();
         }
 
-        // Santa sleigh
         drawSantaSleigh(time);
 
         const cx = width * 0.5;
-        const cy = height * 0.53;
+        const cy = height * 0.54;
         const baseScale = Math.min(width, height) / 680;
         const fov = 560 * Math.max(0.68, Math.min(1.35, baseScale));
 
-        // Ground pulse rings
         drawGroundPulse(cx, cy, fov, time);
 
-        // Project tree particles
+        // Interpolate morphing particles toward active target
+        const lerpRate = 0.075;
         const projected = [];
         for (let i = 0; i < treeParticles.length; i++) {
           const pt = treeParticles[i];
+          const destX = shapeMode === 'tree' ? pt.tx : (shapeMode === 'heart' ? pt.hx : pt.ex);
+          const destY = shapeMode === 'tree' ? pt.ty : (shapeMode === 'heart' ? pt.hy : pt.ey);
+          const destZ = shapeMode === 'tree' ? pt.tz : (shapeMode === 'heart' ? pt.hz : pt.ez);
+          pt.x += (destX - pt.x) * lerpRate;
+          pt.y += (destY - pt.y) * lerpRate;
+          pt.z += (destZ - pt.z) * lerpRate;
+
           const p = project(pt.x, pt.y, pt.z, fov, cx, cy);
           if (p) projected.push({ pt, p });
         }
@@ -956,7 +1101,7 @@
           ctx.globalAlpha = Math.min(1, pt.alpha * twinkle);
 
           if (pt.type === 'ornament') {
-            ctx.fillStyle = pt.color;
+            ctx.fillStyle = shapeMode === 'heart' ? '#ff4d6d' : pt.color;
             ctx.globalAlpha = 0.22 * twinkle;
             ctx.beginPath();
             ctx.arc(p.x, p.y, radius * 2.2, 0, Math.PI * 2);
@@ -973,15 +1118,31 @@
             ctx.arc(p.x - radius * 0.28, p.y - radius * 0.28, radius * 0.32, 0, Math.PI * 2);
             ctx.fill();
           } else {
-            ctx.fillStyle = pt.color;
+            ctx.fillStyle = shapeMode === 'heart' && pt.type === 'foliage'
+              ? (i % 2 === 0 ? '#ff4d6d' : '#ff8fa3')
+              : pt.color;
             ctx.beginPath();
             ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
             ctx.fill();
           }
         }
+
+        // Tilted orbital halo ring
+        if (shapeMode === 'tree') {
+          for (let i = 0; i < orbitalRing.length; i++) {
+            const o = orbitalRing[i];
+            const p = project(o.x, o.y, o.z, fov, cx, cy);
+            if (!p) continue;
+            ctx.fillStyle = o.color;
+            ctx.globalAlpha = 0.4 + 0.45 * Math.sin(time * 2.5 + o.phase);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, o.size * p.scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
         ctx.restore();
 
-        // Rising spiral fireflies around the tree
+        // Rising spiral fireflies
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         for (let i = 0; i < fireflies.length; i++) {
@@ -990,7 +1151,7 @@
           f.y += f.vy;
           if (f.y < -220) {
             f.y = 220;
-            f.radius = rand(60, 200);
+            f.radius = rand(60, 210);
           }
           const fx = Math.cos(f.angle) * f.radius;
           const fz = Math.sin(f.angle) * f.radius;
@@ -1005,10 +1166,9 @@
         }
         ctx.restore();
 
-        // Top star
         drawTopStar(cx, cy, fov, time);
 
-        // 3D Snow
+        // Snow + crystal snowflakes
         if (snowEnabled) {
           ctx.save();
           ctx.globalCompositeOperation = 'lighter';
@@ -1028,13 +1188,25 @@
             ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
             ctx.fill();
           }
+
+          for (let i = 0; i < crystalSnowflakes.length; i++) {
+            const cs = crystalSnowflakes[i];
+            cs.y += cs.vy;
+            cs.x += cs.vx + Math.sin(time + i) * 0.0002;
+            cs.rot += cs.vRot;
+            if (cs.y > 1.05) {
+              cs.y = -0.05;
+              cs.x = Math.random();
+            }
+            drawCrystalSnowflake(cs.x * width, cs.y * height, cs.size, cs.rot, cs.alpha);
+          }
           ctx.restore();
         }
 
-        // Auto firework show
-        if (fireworkShow && now - lastAutoFirework > 900) {
+        // Firework show
+        if (fireworkShow && now - lastAutoFirework > 850) {
           lastAutoFirework = now;
-          spawnFirework(rand(width * 0.15, width * 0.85), rand(height * 0.14, height * 0.55), true);
+          spawnFirework(rand(width * 0.14, width * 0.86), rand(height * 0.12, height * 0.54), true);
         }
 
         // Shockwaves
@@ -1050,7 +1222,7 @@
               continue;
             }
             ctx.strokeStyle = sw.color;
-            ctx.globalAlpha = sw.life * 0.5;
+            ctx.globalAlpha = sw.life * 0.52;
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
@@ -1059,7 +1231,7 @@
           ctx.restore();
         }
 
-        // Firework bursts with trails
+        // Firework bursts
         if (bursts.length > 0) {
           ctx.save();
           ctx.globalCompositeOperation = 'lighter';
@@ -1112,20 +1284,20 @@
         // Floating wishes
         if (floatingWishes.length > 0) {
           ctx.save();
-          ctx.font = '600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+          ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
           ctx.textAlign = 'center';
           for (let i = floatingWishes.length - 1; i >= 0; i--) {
             const w = floatingWishes[i];
             w.y += w.vy;
             w.x += Math.sin(time * 1.5 + w.swayPhase) * 0.35;
-            w.life -= 0.0022;
+            w.life -= 0.002;
             if (w.life <= 0 || w.y < 60) {
               floatingWishes.splice(i, 1);
               continue;
             }
             ctx.globalAlpha = Math.min(1, w.life * 1.4);
             ctx.shadowColor = w.color;
-            ctx.shadowBlur = 14;
+            ctx.shadowBlur = 16;
             ctx.fillStyle = '#fff9e6';
             ctx.fillText(`✨ ${w.text} ✨`, w.x, w.y);
           }
@@ -1172,7 +1344,7 @@
         targetZoom = Math.max(0.55, Math.min(2.15, targetZoom - e.deltaY * 0.0008));
       }, { passive: false });
 
-      // Theme switching
+      // Theme buttons
       document.querySelectorAll('[data-theme]').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('[data-theme]').forEach((b) => b.classList.remove('active'));
@@ -1184,6 +1356,17 @@
           title.style.webkitTextFillColor = 'transparent';
           buildTree();
         });
+      });
+
+      // Morph shape button
+      const btnShape = document.getElementById('btnShape');
+      const SHAPE_LABELS = { tree: '形态: 圣诞树', heart: '形态: 3D爱心', explode: '形态: 漫天星海' };
+      const SHAPE_ORDER = ['tree', 'heart', 'explode'];
+      btnShape.addEventListener('click', () => {
+        const nextIdx = (SHAPE_ORDER.indexOf(shapeMode) + 1) % SHAPE_ORDER.length;
+        shapeMode = SHAPE_ORDER[nextIdx];
+        btnShape.textContent = SHAPE_LABELS[shapeMode];
+        spawnFirework(width * 0.5, height * 0.48, true);
       });
 
       // Toggles
@@ -1215,6 +1398,14 @@
         }
       });
 
+      // Snapshot download
+      document.getElementById('btnSnap').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = `christmas-tree-${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
       // Hide/show UI
       const header = document.getElementById('header');
       const controls = document.getElementById('controls');
@@ -1235,37 +1426,62 @@
         btnShow.classList.remove('visible');
       });
 
-      // Wish modal
+      // Modal (shared for Wish & Custom Title)
       const wishModal = document.getElementById('wishModal');
       const wishInput = document.getElementById('wishInput');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      let modalMode = 'wish'; // 'wish' | 'title'
+
       document.getElementById('btnWish').addEventListener('click', () => {
+        modalMode = 'wish';
+        modalTitle.textContent = '✨ 写下你的圣诞愿望';
+        modalDesc.textContent = '愿望将化作发光星语，在圣诞树旁缓缓升起';
+        wishInput.placeholder = '例如：平安喜乐，万事胜意 🎄';
+        wishInput.value = '';
         wishModal.classList.add('open');
         setTimeout(() => wishInput.focus(), 50);
       });
+
+      document.getElementById('titleText').addEventListener('click', () => {
+        modalMode = 'title';
+        modalTitle.textContent = '🎄 自定义顶部大标题';
+        modalDesc.textContent = '可以改成你或朋友的名字、专属祝福语';
+        wishInput.placeholder = '例如：MERRY CHRISTMAS';
+        wishInput.value = document.getElementById('titleText').textContent;
+        wishModal.classList.add('open');
+        setTimeout(() => wishInput.focus(), 50);
+      });
+
       document.getElementById('wishCancel').addEventListener('click', () => {
         wishModal.classList.remove('open');
       });
-      function submitWish() {
+
+      function submitModal() {
         const val = wishInput.value.trim();
         if (val) {
-          addFloatingWish(val);
+          if (modalMode === 'wish') {
+            addFloatingWish(val);
+          } else {
+            document.getElementById('titleText').textContent = val;
+          }
           wishInput.value = '';
         }
         wishModal.classList.remove('open');
       }
-      document.getElementById('wishSend').addEventListener('click', submitWish);
+
+      document.getElementById('wishSend').addEventListener('click', submitModal);
       wishInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') submitWish();
+        if (e.key === 'Enter') submitModal();
       });
 
-      // Multi-melody Web Audio Music Box (We Wish You a Merry Christmas + Jingle Bells)
+      // Multi-melody Web Audio Music Box
       let audioCtx = null;
       let musicPlaying = false;
       let musicTimer = null;
       const btnMusic = document.getElementById('btnMusic');
 
       const MELODY = [
-        // We Wish You a Merry Christmas
         [261.63, 0.38, 130.81], [349.23, 0.38, 174.61], [349.23, 0.19], [392.00, 0.19], [349.23, 0.19], [329.63, 0.19],
         [293.66, 0.38, 146.83], [293.66, 0.38], [293.66, 0.38],
         [392.00, 0.38, 196.00], [392.00, 0.19], [440.00, 0.19], [392.00, 0.19], [349.23, 0.19],
@@ -1273,7 +1489,6 @@
         [440.00, 0.38, 220.00], [440.00, 0.19], [493.88, 0.19], [440.00, 0.19], [392.00, 0.19],
         [349.23, 0.38, 174.61], [293.66, 0.38], [261.63, 0.19], [261.63, 0.19],
         [293.66, 0.38, 196.00], [392.00, 0.38], [329.63, 0.38], [349.23, 0.76, 174.61],
-        // Jingle Bells chorus
         [329.63, 0.25, 130.81], [329.63, 0.25], [329.63, 0.50],
         [329.63, 0.25, 130.81], [329.63, 0.25], [329.63, 0.50],
         [329.63, 0.25, 196.00], [392.00, 0.25], [261.63, 0.36], [293.66, 0.14], [329.63, 0.80, 130.81],
@@ -1326,6 +1541,8 @@
       initSnow();
       initFireflies();
       buildTree();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
       requestAnimationFrame(animate);
     })();
   </script>
