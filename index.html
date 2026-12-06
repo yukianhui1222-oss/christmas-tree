@@ -2351,9 +2351,7 @@
       const btnShow = document.getElementById('btnShow');
 
       function toggleUI(hide) {
-        header.classList.toggle('hidden', hide);
         controls.classList.toggle('hidden', hide);
-        cornerSign.classList.toggle('hidden', hide);
         if (hide) hint.classList.add('hidden');
         btnShow.classList.toggle('visible', hide);
       }
@@ -2468,7 +2466,7 @@
           e.preventDefault();
           spawnFirework(rand(width * 0.2, width * 0.8), rand(height * 0.15, height * 0.55), true);
         } else if (e.key === 'h' || e.key === 'H') {
-          toggleUI(!header.classList.contains('hidden'));
+          toggleUI(!controls.classList.contains('hidden'));
         } else if (e.key === 'm' || e.key === 'M') {
           btnMusic.click();
         }
