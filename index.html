@@ -39,14 +39,14 @@
 
     .header {
       position: fixed;
-      top: 18px;
+      top: clamp(12px, 2vh, 28px);
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
       z-index: 10;
       transition: opacity 0.4s ease, transform 0.4s ease;
       width: 92%;
-      max-width: 780px;
+      max-width: 90vw;
       pointer-events: none;
     }
 
@@ -57,7 +57,7 @@
 
     .header h1 {
       font-family: "Great Vibes", "Ma Shan Zheng", "Brush Script MT", "Segoe Script", "KaiTi", cursive;
-      font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+      font-size: clamp(1.75rem, min(4.2vw, 6vh), 5.8rem);
       font-weight: 400;
       letter-spacing: 0.04em;
       white-space: nowrap;
@@ -66,7 +66,7 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 18px rgba(139, 233, 253, 0.45));
       margin-bottom: 4px;
-      padding: 4px 10px 0;
+      padding: 4px 12px 0;
       line-height: 1.25;
       pointer-events: auto;
       cursor: pointer;
@@ -89,9 +89,9 @@
 
     .countdown, .blessing-badge {
       display: inline-block;
-      padding: 3px 12px;
+      padding: clamp(3px, 0.4vh, 6px) clamp(12px, 1vw, 18px);
       border-radius: 999px;
-      font-size: 12px;
+      font-size: clamp(12px, 0.9vw, 16px);
       letter-spacing: 0.06em;
       color: #cceeff;
       background: rgba(139, 233, 253, 0.12);
