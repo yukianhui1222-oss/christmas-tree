@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>3D 赛博粒子圣诞树 · 抖音同款典藏版 | Merry Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -302,21 +305,22 @@
     }
 
     .left-letter-title {
-      font-family: "Georgia", "Times New Roman", serif;
-      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
-      font-weight: 500;
-      letter-spacing: 0.03em;
+      font-family: "Great Vibes", "Brush Script MT", "Segoe Script", "Apple Chancery", cursive;
+      font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
       color: #f8fafc;
-      text-shadow: 0 0 22px rgba(139, 233, 253, 0.45);
+      text-shadow: 0 0 22px rgba(139, 233, 253, 0.5);
       line-height: 1.15;
     }
 
     .left-letter-to {
+      font-family: "Ma Shan Zheng", "Kaiti SC", "KaiTi", "STKaiti", "Segoe Script", cursive;
       margin-top: 6px;
-      margin-bottom: 20px;
-      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
-      color: rgba(226, 232, 240, 0.88);
-      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      font-size: clamp(1.22rem, 2.1vw, 1.55rem);
+      color: rgba(226, 232, 240, 0.9);
+      letter-spacing: 0.08em;
       cursor: pointer;
       display: inline-block;
       transition: color 0.2s ease;
@@ -327,18 +331,22 @@
     }
 
     .left-letter-heading {
-      font-size: clamp(1.22rem, 2.1vw, 1.52rem);
-      font-weight: 700;
+      font-family: "Ma Shan Zheng", "Kaiti SC", "KaiTi", "STKaiti", cursive;
+      font-size: clamp(1.38rem, 2.4vw, 1.78rem);
+      font-weight: 400;
       color: #ffffff;
-      margin-bottom: 12px;
-      text-shadow: 0 0 14px rgba(139, 233, 253, 0.35);
+      margin-bottom: 10px;
+      text-shadow: 0 0 14px rgba(139, 233, 253, 0.38);
+      letter-spacing: 0.06em;
     }
 
     .left-typewriter-body {
-      font-size: clamp(1.06rem, 1.75vw, 1.28rem);
-      line-height: 1.9;
-      color: rgba(241, 245, 249, 0.92);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75), 0 0 14px rgba(139, 233, 253, 0.28);
+      font-family: "Ma Shan Zheng", "Kaiti SC", "KaiTi", "STKaiti", "Segoe Script", cursive;
+      font-size: clamp(1.22rem, 2vw, 1.52rem);
+      line-height: 1.85;
+      color: rgba(241, 245, 249, 0.94);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75), 0 0 14px rgba(139, 233, 253, 0.3);
+      letter-spacing: 0.05em;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -1029,7 +1037,6 @@
           try { localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(hiddenBlessings)); } catch (e) {}
           updateBlessingBadge();
           renderRevealList();
-          startLeftTypewriter();
 
           if (hadPrevious && !isInitial && rows.length > 0) {
             spawnFirework(width * 0.5, height * 0.35, true);
@@ -1140,15 +1147,9 @@
         panel.classList.remove('hidden');
         body.innerHTML = '';
 
-        let fullText = '';
-        if (hiddenBlessings && hiddenBlessings.length > 0) {
-          headingEl.textContent = '圣诞快乐，致特别的你！';
-          fullText = hiddenBlessings.map((item) => item.text).join('\n');
-        } else {
-          const preset = RANDOM_BLESSING_SETS[currentRandomIdx % RANDOM_BLESSING_SETS.length];
-          headingEl.textContent = preset.heading;
-          fullText = preset.lines;
-        }
+        const preset = RANDOM_BLESSING_SETS[currentRandomIdx % RANDOM_BLESSING_SETS.length];
+        headingEl.textContent = preset.heading;
+        const fullText = preset.lines;
 
         let idx = 0;
         const textNode = document.createTextNode('');
@@ -1180,32 +1181,7 @@
 
       document.getElementById('btnRandomWish').addEventListener('click', () => {
         currentRandomIdx = (currentRandomIdx + 1 + Math.floor(Math.random() * (RANDOM_BLESSING_SETS.length - 1))) % RANDOM_BLESSING_SETS.length;
-        if (hiddenBlessings.length > 0) {
-          const preset = RANDOM_BLESSING_SETS[currentRandomIdx];
-          document.getElementById('letterHeading').textContent = preset.heading;
-          clearTimeout(typewriterTimer);
-          const body = document.getElementById('leftTypewriterBody');
-          body.innerHTML = '';
-          const textNode = document.createTextNode('');
-          const cursor = document.createElement('span');
-          cursor.className = 'type-cursor';
-          body.appendChild(textNode);
-          body.appendChild(cursor);
-          let idx = 0;
-          const txt = preset.lines;
-          function step() {
-            if (idx < txt.length) {
-              const ch = txt[idx++];
-              textNode.nodeValue += ch;
-              typewriterTimer = setTimeout(step, ch === '\n' ? 360 : 90);
-            } else {
-              setTimeout(() => { if (cursor.parentNode) cursor.style.display = 'none'; }, 1500);
-            }
-          }
-          step();
-        } else {
-          startLeftTypewriter();
-        }
+        startLeftTypewriter();
       });
 
       function saveBlessingsRealtime() {
@@ -1213,7 +1189,6 @@
         encodeStateToHash();
         updateBlessingBadge();
         renderRevealList();
-        startLeftTypewriter();
       }
 
       function loadPersistedState() {
