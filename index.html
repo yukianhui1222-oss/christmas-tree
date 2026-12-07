@@ -57,14 +57,15 @@
 
     .header h1 {
       font-family: "Great Vibes", "Ma Shan Zheng", "Brush Script MT", "Segoe Script", "KaiTi", cursive;
-      font-size: clamp(2.6rem, 6.5vw, 4.8rem);
+      font-size: clamp(2rem, 4vw, 3.2rem);
       font-weight: 400;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
       background: linear-gradient(135deg, #ffffff 0%, #8be9fd 50%, #ffd166 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 22px rgba(139, 233, 253, 0.45));
-      margin-bottom: 4px;
+      filter: drop-shadow(0 0 18px rgba(139, 233, 253, 0.45));
+      margin-bottom: 2px;
       line-height: 1.15;
       pointer-events: auto;
       cursor: pointer;
@@ -143,32 +144,51 @@
 
     .controls {
       position: fixed;
-      bottom: 14px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
-      padding: 10px 16px;
-      background: rgba(8, 14, 30, 0.68);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(139, 233, 253, 0.18);
-      border-radius: 20px;
-      box-shadow: 0 12px 42px rgba(0, 0, 0, 0.55);
+      gap: 8px;
       z-index: 10;
-      width: max-content;
       max-width: calc(100vw - 18px);
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
-    .control-row {
-      display: flex;
+    .more-drawer {
+      display: none;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: 6px;
+      padding: 10px 14px;
+      background: rgba(8, 14, 30, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(139, 233, 253, 0.22);
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      max-width: min(94vw, 700px);
+    }
+
+    .more-drawer.open {
+      display: flex;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background: rgba(8, 14, 30, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(139, 233, 253, 0.18);
+      border-radius: 999px;
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
     }
 
     .controls.hidden {
@@ -761,10 +781,7 @@
     <div class="sub-year">圣诞快乐 · 2026</div>
   </div>
 
-  <div class="hint" id="hint">✨ 快捷键：Space 放烟花 · M 开关音乐 · H 隐藏界面 · 手机摇一摇有惊喜</div>
-
   <aside class="left-typewriter" id="leftTypewriter">
-    <div class="left-letter-title">Merry Christmas</div>
     <div class="left-letter-to" id="letterTo" title="点击可修改称呼">To：我亲爱的朋友</div>
     <div class="left-letter-heading" id="letterHeading">圣诞快乐，老朋友！</div>
     <div class="left-typewriter-body" id="leftTypewriterBody"></div>
@@ -783,7 +800,7 @@
   </div>
 
   <div class="controls" id="controls">
-    <div class="control-row">
+    <div class="more-drawer" id="moreDrawer">
       <button class="btn active" data-theme="icegold">赛博冰晶</button>
       <button class="btn" data-theme="classic">经典金绿</button>
       <button class="btn" data-theme="cyber">赛博霓虹</button>
@@ -795,22 +812,22 @@
       <button class="btn active" id="btnCodeBg">代码浪漫</button>
       <button class="btn active" id="btnAurora">极光流星</button>
       <button class="btn active" id="btnLanterns">许愿天灯</button>
+      <button class="btn" id="btnFireworks">烟花秀</button>
+      <button class="btn" id="btnMic">🎤 声控</button>
+      <button class="btn" id="btnRelight">✨ 点亮</button>
+      <button class="btn" id="btnSnap">📸 拍照</button>
     </div>
     <div class="control-row">
+      <button class="btn active" id="btnWish">🎁 藏入祝福</button>
       <button class="btn active" id="btnShape">形态: 圣诞树</button>
-      <button class="btn" id="btnFireworks">烟花秀</button>
-      <button class="btn" id="btnParty">⚡ 派对狂欢</button>
-      <button class="btn" id="btnMic">🎤 声控律动</button>
-      <button class="btn" id="btnMusic">八音盒</button>
-      <label class="volume-wrap" title="调节八音盒音量">
+      <button class="btn" id="btnMusic">🎵 音乐</button>
+      <label class="volume-wrap" title="调节音量">
         <span id="volumeIcon">🔊</span>
         <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="75" />
       </label>
-      <button class="btn" id="btnRelight">✨ 点亮仪式</button>
-      <span class="divider"></span>
-      <button class="btn active" id="btnWish">🎁 藏入祝福</button>
-      <button class="btn" id="btnSnap">📸 拍照</button>
-      <button class="btn" id="btnHide">隐藏界面</button>
+      <button class="btn" id="btnParty">⚡ 派对</button>
+      <button class="btn" id="btnMore">🎨 更多 ▾</button>
+      <button class="btn" id="btnHide">隐藏</button>
     </div>
   </div>
 
@@ -1249,6 +1266,7 @@
         document.getElementById('letterTo').textContent = `To：${recipientName}`;
 
         if (loadedTitle) {
+          if (loadedTitle === 'MERRY CHRISTMAS') loadedTitle = 'Merry Christmas';
           document.getElementById('titleText').textContent = loadedTitle;
           try { localStorage.setItem(STORAGE_TITLE_KEY, loadedTitle); } catch (e) {}
         }
@@ -2639,9 +2657,23 @@
       const btnHide = document.getElementById('btnHide');
       const btnShow = document.getElementById('btnShow');
 
+      const btnMore = document.getElementById('btnMore');
+      const moreDrawer = document.getElementById('moreDrawer');
+
+      btnMore.addEventListener('click', () => {
+        const isOpen = moreDrawer.classList.toggle('open');
+        btnMore.classList.toggle('active', isOpen);
+        btnMore.textContent = isOpen ? '🎨 收起 ▴' : '🎨 更多 ▾';
+      });
+
       function toggleUI(hide) {
         controls.classList.toggle('hidden', hide);
-        if (hide) hint.classList.add('hidden');
+        if (hide) {
+          if (hint) hint.classList.add('hidden');
+          moreDrawer.classList.remove('open');
+          btnMore.classList.remove('active');
+          btnMore.textContent = '🎨 更多 ▾';
+        }
         btnShow.classList.toggle('visible', hide);
       }
 
