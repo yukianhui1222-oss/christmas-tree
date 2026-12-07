@@ -56,14 +56,16 @@
     }
 
     .header h1 {
-      font-size: clamp(2.1rem, 5.5vw, 4rem);
-      font-weight: 800;
-      letter-spacing: 0.14em;
+      font-family: "Great Vibes", "Ma Shan Zheng", "Brush Script MT", "Segoe Script", "KaiTi", cursive;
+      font-size: clamp(2.6rem, 6.5vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: 0.05em;
       background: linear-gradient(135deg, #ffffff 0%, #8be9fd 50%, #ffd166 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 22px rgba(139, 233, 253, 0.4));
-      margin-bottom: 6px;
+      filter: drop-shadow(0 0 22px rgba(139, 233, 253, 0.45));
+      margin-bottom: 4px;
+      line-height: 1.15;
       pointer-events: auto;
       cursor: pointer;
       display: inline-block;
@@ -747,7 +749,7 @@
   <canvas id="scene"></canvas>
 
   <header class="header" id="header">
-    <h1 id="titleText" title="点击可自定义标题">MERRY CHRISTMAS</h1>
+    <h1 id="titleText" title="点击可自定义标题">Merry Christmas</h1>
     <div class="badges">
       <div class="countdown" id="countdown">🎄 计算圣诞倒计时中...</div>
       <button class="blessing-badge" id="blessingBadge">🎁 树里藏着 0 条祝福 · 点树拆开</button>
@@ -1113,7 +1115,7 @@
       function encodeStateToHash() {
         try {
           const titleVal = document.getElementById('titleText').textContent;
-          const hasCustomTitle = titleVal && titleVal !== 'MERRY CHRISTMAS';
+          const hasCustomTitle = titleVal && titleVal !== 'Merry Christmas' && titleVal !== 'MERRY CHRISTMAS';
           const hasCustomRecipient = recipientName && recipientName !== '我亲爱的朋友';
           const hasWishes = hiddenBlessings.length > 0;
 
