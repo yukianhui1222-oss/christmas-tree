@@ -388,15 +388,74 @@
     }
 
     @media (max-width: 760px) {
+      .header {
+        top: 10px;
+      }
+      .header h1 {
+        font-size: 1.45rem;
+        margin-bottom: 4px;
+      }
+      .badges {
+        margin-top: 2px;
+        gap: 5px;
+      }
+      .countdown, .blessing-badge {
+        font-size: 11px;
+        padding: 2px 9px;
+      }
+      .corner-sign, .hint {
+        display: none;
+      }
       .left-typewriter {
         left: 16px;
-        top: 118px;
+        right: 16px;
+        top: 84px;
         transform: none;
-        width: calc(100vw - 32px);
-        max-height: 185px;
+        width: auto;
+        max-height: 118px;
+        padding: 2px 4px;
+      }
+      .left-letter-title {
+        display: none;
+      }
+      .left-letter-to {
+        margin-top: 0;
+        margin-bottom: 4px;
+        font-size: 0.85rem;
+      }
+      .left-letter-heading {
+        font-size: 0.96rem;
+        margin-bottom: 4px;
+      }
+      .left-typewriter-body {
+        font-size: 0.86rem;
+        line-height: 1.55;
       }
       .left-letter-tools {
-        opacity: 0.85;
+        margin-top: 6px;
+        opacity: 0.9;
+      }
+      .controls {
+        bottom: 10px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 7px 10px;
+        border-radius: 999px;
+        width: calc(100vw - 16px);
+      }
+      .controls::-webkit-scrollbar {
+        display: none;
+      }
+      .control-row {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+      .reveal-bar {
+        bottom: 64px;
       }
     }
 
@@ -1696,10 +1755,11 @@
       }
 
       function isClickOnTree(clientX, clientY) {
+        const isMobile = width < 760;
         const cx = width * 0.5;
-        const cy = height * 0.54;
-        const baseScale = Math.min(width, height) / 680;
-        const fov = 560 * Math.max(0.68, Math.min(1.35, baseScale));
+        const cy = height * (isMobile ? 0.59 : 0.54);
+        const baseScale = Math.min(width, height) / (isMobile ? 740 : 680);
+        const fov = 560 * Math.max(0.58, Math.min(1.35, baseScale));
         const unitScale = (fov / (620 / zoom));
 
         const topScreenY = cy - 220 * unitScale;
@@ -2104,10 +2164,11 @@
 
         drawSantaSleigh(time);
 
+        const isMobile = width < 760;
         const cx = width * 0.5;
-        const cy = height * 0.54;
-        const baseScale = Math.min(width, height) / 680;
-        const fov = 560 * Math.max(0.68, Math.min(1.35, baseScale));
+        const cy = height * (isMobile ? 0.59 : 0.54);
+        const baseScale = Math.min(width, height) / (isMobile ? 740 : 680);
+        const fov = 560 * Math.max(0.58, Math.min(1.35, baseScale));
 
         drawGroundPulse(cx, cy, fov, time);
 
