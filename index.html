@@ -647,9 +647,95 @@
     .toast.show {
       opacity: 1;
     }
+
+    .gift-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 42%, rgba(10, 24, 52, 0.94) 0%, rgba(2, 5, 14, 0.98) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .gift-cover.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .gift-icon {
+      font-size: clamp(3.4rem, 10vw, 4.8rem);
+      margin-bottom: 14px;
+      animation: giftFloat 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(255, 210, 125, 0.55));
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.06); }
+    }
+
+    .gift-to {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      color: rgba(186, 230, 253, 0.85);
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+
+    .gift-title {
+      font-size: clamp(1.35rem, 4.5vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #ffffff 0%, #8be9fd 50%, #ffd166 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 26px;
+    }
+
+    .gift-open-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 224, 130, 0.75);
+      background: linear-gradient(135deg, rgba(139, 233, 253, 0.25) 0%, rgba(255, 209, 102, 0.28) 100%);
+      color: #fffbe6;
+      padding: 13px 32px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(139, 233, 253, 0.32), 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .gift-open-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 42px rgba(255, 209, 102, 0.5), 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .gift-sub {
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.48);
+      letter-spacing: 0.1em;
+    }
   </style>
 </head>
 <body>
+  <div class="gift-cover" id="giftCover">
+    <div class="gift-icon">🎁</div>
+    <div class="gift-to" id="coverTo">To：我亲爱的朋友</div>
+    <div class="gift-title">你有一份圣诞惊喜待拆开</div>
+    <button class="gift-open-btn" id="btnOpenGift">✨ 点击拆开圣诞礼物</button>
+    <div class="gift-sub">点击开启 3D 赛博圣诞树、音乐与专属祝福</div>
+  </div>
+
   <canvas id="scene"></canvas>
 
   <header class="header" id="header">
@@ -1041,9 +1127,11 @@
         } catch (e) {}
       }
 
+      let giftOpened = false;
       let typewriterTimer = null;
 
       function startLeftTypewriter() {
+        if (!giftOpened) return;
         clearTimeout(typewriterTimer);
         const panel = document.getElementById('leftTypewriter');
         const headingEl = document.getElementById('letterHeading');
@@ -2061,7 +2149,7 @@
 
         const theme = THEMES[currentTheme];
 
-        if (!lightUpDone) {
+        if (giftOpened && !lightUpDone) {
           lightUpProgress += 0.012;
           if (lightUpProgress >= 1) {
             lightUpProgress = 1;
@@ -2797,9 +2885,20 @@
         }
       });
 
+      document.getElementById('btnOpenGift').addEventListener('click', () => {
+        if (giftOpened) return;
+        giftOpened = true;
+        document.getElementById('giftCover').classList.add('opened');
+        triggerLightUp();
+        startLeftTypewriter();
+        spawnFirework(width * 0.5, height * 0.38, true);
+        if (!musicPlaying) btnMusic.click();
+      });
+
       window.addEventListener('resize', resize);
       resize();
       loadPersistedState();
+      document.getElementById('coverTo').textContent = `To：${recipientName}`;
       initBgStars();
       initSnow();
       initFireflies();
