@@ -39,7 +39,7 @@
 
     .header {
       position: fixed;
-      top: 14px;
+      top: 8px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
@@ -1840,8 +1840,8 @@
       function isClickOnTree(clientX, clientY) {
         const isMobile = width < 760;
         const cx = width * 0.5;
-        const cy = height * (isMobile ? 0.59 : 0.54);
-        const baseScale = Math.min(width, height) / (isMobile ? 740 : 680);
+        const cy = height * (isMobile ? 0.60 : 0.58);
+        const baseScale = Math.min(width, height) / (isMobile ? 790 : 770);
         const fov = 560 * Math.max(0.58, Math.min(1.35, baseScale));
         const unitScale = (fov / (620 / zoom));
 
@@ -2249,8 +2249,8 @@
 
         const isMobile = width < 760;
         const cx = width * 0.5;
-        const cy = height * (isMobile ? 0.59 : 0.54);
-        const baseScale = Math.min(width, height) / (isMobile ? 740 : 680);
+        const cy = height * (isMobile ? 0.60 : 0.58);
+        const baseScale = Math.min(width, height) / (isMobile ? 790 : 770);
         const fov = 560 * Math.max(0.58, Math.min(1.35, baseScale));
 
         drawGroundPulse(cx, cy, fov, time);
