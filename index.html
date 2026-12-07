@@ -39,7 +39,7 @@
 
     .header {
       position: fixed;
-      top: 8px;
+      top: 18px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
@@ -57,7 +57,7 @@
 
     .header h1 {
       font-family: "Great Vibes", "Ma Shan Zheng", "Brush Script MT", "Segoe Script", "KaiTi", cursive;
-      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-size: clamp(1.75rem, 3.2vw, 2.75rem);
       font-weight: 400;
       letter-spacing: 0.04em;
       white-space: nowrap;
@@ -65,8 +65,9 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 18px rgba(139, 233, 253, 0.45));
-      margin-bottom: 2px;
-      line-height: 1.15;
+      margin-bottom: 4px;
+      padding: 4px 10px 0;
+      line-height: 1.25;
       pointer-events: auto;
       cursor: pointer;
       display: inline-block;
@@ -1840,8 +1841,8 @@
       function isClickOnTree(clientX, clientY) {
         const isMobile = width < 760;
         const cx = width * 0.5;
-        const cy = height * (isMobile ? 0.60 : 0.58);
-        const baseScale = Math.min(width, height) / (isMobile ? 790 : 770);
+        const cy = height * (isMobile ? 0.61 : 0.59);
+        const baseScale = Math.min(width, height) / (isMobile ? 820 : 800);
         const fov = 560 * Math.max(0.58, Math.min(1.35, baseScale));
         const unitScale = (fov / (620 / zoom));
 
@@ -2249,8 +2250,8 @@
 
         const isMobile = width < 760;
         const cx = width * 0.5;
-        const cy = height * (isMobile ? 0.60 : 0.58);
-        const baseScale = Math.min(width, height) / (isMobile ? 790 : 770);
+        const cy = height * (isMobile ? 0.61 : 0.59);
+        const baseScale = Math.min(width, height) / (isMobile ? 820 : 800);
         const fov = 560 * Math.max(0.58, Math.min(1.35, baseScale));
 
         drawGroundPulse(cx, cy, fov, time);
