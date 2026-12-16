@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3D 赛博粒子圣诞树 · 抖音同款典藏版 | Merry Christmas</title>
+  <title>雪夜圣诞树 | Merry Christmas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
@@ -768,15 +768,111 @@
       color: rgba(255, 255, 255, 0.48);
       letter-spacing: 0.1em;
     }
+    /* Winter invitation */
+    .gift-cover {
+      background: radial-gradient(ellipse at center, #06162dbb, transparent 75%);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .gift-cover.opened { visibility: hidden; transition: opacity .7s, transform .7s, visibility 0s .7s }
+    .gift-icon { width: min(176px, 38vw, 26vh); animation-duration: 4s; filter: drop-shadow(0 6px 22px #ffc56a40) }
+    .gift-to { color: #f7d99d; font-family: Georgia, KaiTi, serif; overflow-wrap: anywhere }
+    .gift-title {
+      font: italic clamp(32px, 9vw, 78px)/1.25 Georgia, serif;
+      letter-spacing: -.045em;
+      background: none;
+      -webkit-text-fill-color: #fff5d9;
+      text-shadow: 0 3px 30px #fbda9033;
+    }
+    .gift-open-btn {
+      color: #38230f;
+      background: linear-gradient(115deg,#f3c884,#fff1c9 50%,#eebb71);
+      box-shadow: 0 5px 35px #ffb54f33;
+    }
+    .gift-sub { color: #c6d8e8; letter-spacing: .18em }
+    .corner-sign { display:none }
+    .header h1 { font-family: "Great Vibes", Georgia, KaiTi, serif; font-style: italic; letter-spacing: 0; -webkit-text-fill-color: #fff3d6; filter: drop-shadow(0 2px 14px #ffe3ab44) }
+    .countdown, .blessing-badge { background: none; box-shadow: none; border-color: transparent; font-weight: 400; color: #c3d9ee }
+    .blessing-badge { color: #ffdfa9; border-color: #ffdfa938; background: #18233799 }
+    .left-typewriter { right: 4%; width: 28%; padding: 18px; border-left: 1px solid #f5d89c66; background: linear-gradient(90deg,#06122599,transparent) }
+    .left-letter-to { color: #f9d896; font-size: 17px }
+    .left-typewriter-body { font-size: clamp(15px,1.36vw,22px) }
+    .control-row { padding: 9px 12px; background: #071425db }
+    .btn { background: transparent; border-color: transparent; padding: 7px 10px }
+    .btn.active { background: #90dcff18; box-shadow:none; border-color: #96dbff44 }
+    #btnWish { background: #f4d59e; color:#192436 }
+    body.clean .left-typewriter, body.clean .header { visibility:hidden }
+    body:not(.unwrapped) :is(.left-typewriter,.header,.controls) { visibility:hidden }
+    @media(max-width: 900px) and (orientation:portrait) {
+      .left-typewriter { left: 4%; top: 13%; width: 92%; max-height: 20%; text-align:center; padding: 0; border:none; background:none; transform:none }
+      .left-letter-to,.left-letter-heading { display:inline; font-size: 15px; margin:0 3px }
+      .left-typewriter-body { font-size:14px; line-height:1.6; margin-top:5px }
+      .left-letter-tools { justify-content:center; opacity:1 }
+    }
+    @media(max-width:760px) {
+      .controls { flex-direction:column; padding:0; overflow:visible; border-radius:0 }
+      .control-row { max-width:100%; overflow:auto; justify-content:flex-start; scrollbar-width:none; padding:6px; gap:2px }
+      .btn { padding:7px 6px }
+      .more-drawer { max-height:55vh; overflow:auto; flex-shrink:0 }
+      .control-row :is(.volume-wrap,#btnParty,#btnHide) { display:none }
+      .badges { gap:1px; flex-direction:row; flex-wrap:wrap }
+      .countdown,.blessing-badge { padding:3px; font-size:10px }
+    }
+    @media(orientation:landscape) and (max-height:540px) {
+      .header { top:3px }
+      .header h1 { font-size:20px; margin:0 }
+      .left-typewriter { left:auto; right:2%; top:48%; transform:translateY(-50%); width:29%; max-height:55vh; padding:4px; text-align:left }
+      .left-letter-heading,.left-typewriter-body { font-size:13px }
+      .left-letter-tools { flex-wrap:wrap }
+      .gift-icon { margin:0 }
+      .gift-title { font-size:34px; margin-bottom:10px }
+    }
+    .left-letter-heading { font-size:clamp(16px,1.72vw,26px); text-wrap:balance }
+    @media(max-width:760px) and (orientation:landscape) {
+      .left-typewriter { left:auto; right:2%; top:48%; width:29%; transform:translateY(-50%) }
+    }
+    @media(max-width:900px) and (orientation:portrait) {
+      .left-letter-heading { font-size:15px }
+      .header h1 { font-size:clamp(23px,4vh,34px) }
+      .badges { margin-top:0 }
+    }
+    @media(max-width:360px) {
+      .btn { font-size:11px; padding:7px 4px }
+      .countdown,.blessing-badge { letter-spacing:0; padding:1px }
+      .left-typewriter { top:15%; max-height:18% }
+    }
+    @media(orientation:portrait) and (max-height:720px) {
+      .left-typewriter { top:max(84px,13%); max-height:23%; padding:0 }
+      .left-letter-to,.left-letter-heading,.left-typewriter-body { font-size:12px; line-height:1.4 }
+      .left-letter-tools { margin-top:3px }
+      .mini-pill { padding:3px 6px; font-size:11px }
+    }
   </style>
 </head>
 <body>
   <div class="gift-cover" id="giftCover">
-    <div class="gift-icon">🎁</div>
+    <svg class="gift-icon" viewBox="0 0 180 156" aria-hidden="true">
+      <defs>
+        <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#4287a6"/><stop offset="1" stop-color="#092744"/></linearGradient>
+        <linearGradient id="silk"><stop stop-color="#c48036"/><stop offset=".4" stop-color="#fff1b8"/><stop offset="1" stop-color="#de9e4e"/></linearGradient>
+        <path id="spark" d="M0 -10 Q1 -1 7 0 Q1 1 0 10 Q-1 1 -7 0 Q-1 -1 0 -10"/>
+      </defs>
+      <g fill="#ffe7a9"><use href="#spark" x="20" y="56"/><use href="#spark" x="144" y="23"/><use href="#spark" x="164" y="96"/><use href="#spark" x="47" y="17"/></g>
+      <g stroke="#ffdf97" stroke-linejoin="round">
+        <path fill="url(#paper)" d="M36 66H144V133L90 147 36 133Z"/>
+        <path fill="#05192c77" stroke="none" d="M90 68H144V133L90 147Z"/>
+        <path fill="url(#silk)" d="M54 74L68 78V141L54 138ZM112 78L126 74V138L112 141Z"/>
+        <path fill="url(#paper)" d="M30 55L90 42 150 55V76L90 91 30 76Z"/>
+        <path fill="#77bbd6" d="M30 55L90 42 150 55 90 69Z"/>
+        <path fill="url(#silk)" d="M50 81V60L112 47 127 50 65 63V85ZM115 85V63L53 50 68 47 130 60V81Z"/>
+        <path fill="none" stroke="url(#silk)" stroke-width="7" d="M90 55C37 54 54 0 90 55C126 0 143 54 90 55"/>
+        <circle cx="90" cy="53" r="8" fill="url(#silk)"/>
+      </g>
+    </svg>
     <div class="gift-to" id="coverTo">To：我亲爱的朋友</div>
-    <div class="gift-title">你有一份圣诞惊喜待拆开</div>
-    <button class="gift-open-btn" id="btnOpenGift">✨ 点击拆开圣诞礼物</button>
-    <div class="gift-sub">点击开启 3D 赛博圣诞树、音乐与专属祝福</div>
+    <div class="gift-title">Merry Christmas</div>
+    <button class="gift-open-btn" id="btnOpenGift">拆开圣诞礼物</button>
+    <div class="gift-sub">轻触开启音乐与专属祝福</div>
   </div>
 
   <canvas id="scene"></canvas>
@@ -822,9 +918,10 @@
       <span class="divider"></span>
       <button class="btn active" id="btnRotate">自动旋转</button>
       <button class="btn active" id="btnSnow">冰晶飘雪</button>
-      <button class="btn active" id="btnCodeBg">代码浪漫</button>
+      <button class="btn" id="btnCodeBg">代码浪漫</button>
       <button class="btn active" id="btnAurora">极光流星</button>
-      <button class="btn active" id="btnLanterns">许愿天灯</button>
+      <button class="btn" id="btnSleigh">驯鹿雪橇</button>
+      <button class="btn" id="btnLanterns">许愿天灯</button>
       <button class="btn" id="btnFireworks">烟花秀</button>
       <button class="btn" id="btnSuper">💥 超级爆发</button>
       <button class="btn" id="btnMic">🎤 声控</button>
@@ -897,17 +994,17 @@
 
       const THEMES = {
         icegold: {
-          bgTop: '#061529',
-          bgBottom: '#02050d',
+          bgTop: '#103358',
+          bgBottom: '#020719',
           aurora: ['rgba(139, 233, 253, 0.16)', 'rgba(56, 189, 248, 0.12)', 'rgba(255, 255, 255, 0.08)'],
           foliage: ['#0c4a6e', '#0284c7', '#38bdf8', '#bae6fd', '#f0f9ff'],
-          ribbonColor: '#7dd3fc',
-          ribbonCore: '#ffffff',
-          ornaments: ['#ffd166', '#f59e0b', '#38bdf8', '#e0f2fe', '#c084fc'],
-          star: '#bae6fd',
+          ribbonColor: '#ffbe62',
+          ribbonCore: '#fff1bc',
+          ornaments: ['#ffd798', '#ffb446', '#67cdf9', '#e0f2fe'],
+          star: '#ffd183',
           trunk: '#1e3a5f',
           ring: 'rgba(125, 211, 252, 0.45)',
-          titleGradient: 'linear-gradient(135deg, #ffffff 0%, #8be9fd 50%, #ffd166 100%)'
+          titleGradient: 'linear-gradient(135deg, #fff, #ffdda2)'
         },
         classic: {
           bgTop: '#04091a',
@@ -941,7 +1038,7 @@
           aurora: ['rgba(255, 117, 143, 0.18)', 'rgba(205, 180, 219, 0.14)', 'rgba(255, 209, 102, 0.10)'],
           foliage: ['#881337', '#e11d48', '#ff758f', '#ffb3c1', '#fff0f3'],
           ribbonColor: '#ffccd5',
-          ribbonCore: '#ffffff',
+          ribbonCore: '#fff1bc',
           ornaments: ['#ffffff', '#ffd166', '#ff4d6d', '#ffccd5', '#cdb4db'],
           star: '#ffe5ec',
           trunk: '#800f2f',
@@ -954,7 +1051,7 @@
           aurora: ['rgba(255, 99, 132, 0.14)', 'rgba(54, 162, 235, 0.14)', 'rgba(75, 192, 192, 0.14)'],
           foliage: ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'],
           ribbonColor: '#00f5d4',
-          ribbonCore: '#ffffff',
+          ribbonCore: '#fff1bc',
           ornaments: ['#ffffff', '#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#ff99c8'],
           star: '#fff3b0',
           trunk: '#b56576',
@@ -968,9 +1065,10 @@
       let shapeMode = 'tree'; // 'tree' | 'heart' | 'explode'
       let autoRotate = true;
       let snowEnabled = true;
-      let codeBgEnabled = true;
+      let codeBgEnabled = false;
       let auroraEnabled = true;
-      let lanternsEnabled = true;
+      let lanternsEnabled = false;
+      let sleighEnabled = false;
       let fireworkShow = false;
       let partyMode = false;
       let isTreeOpenedForBlessings = false;
@@ -990,7 +1088,7 @@
       let rotY = 0;
       let rotX = 0.14;
       let targetRotX = 0.14;
-      let velY = 0.0045;
+      let velY = 0.0026;
       let zoom = 1;
       let targetZoom = 1;
       let isDragging = false;
@@ -1395,7 +1493,7 @@
         isTreeOpenedForBlessings = true;
         shapeMode = 'explode';
         btnShape.textContent = SHAPE_LABELS.explode;
-        spawnFirework(width * 0.5, height * 0.48, true);
+        spawnFirework(sceneLayout().cx, sceneLayout().cy, true);
         renderRevealList();
         document.getElementById('floatingStage').classList.add('open');
         document.getElementById('revealBar').classList.add('open');
@@ -1423,6 +1521,14 @@
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildLandscape();
+
+        const extras = [controls.querySelector('.volume-wrap'), document.getElementById('btnParty'), btnHide];
+        if (width <= 760) moreDrawer.append(...extras);
+        else {
+          btnMore.before(extras[0], extras[1]);
+          controls.querySelector('.control-row').append(btnHide);
+        }
       }
 
       function rand(min, max) {
@@ -1538,9 +1644,9 @@
                 treeParticles.push({
                   type: 'foliage',
                   ...makeMorphTargets(nx, ny, nz),
-                  size: frac > 0.8 ? rand(1.3, 2.5) : rand(0.9, 2.0),
+                  size: frac > 0.8 ? rand(.8, 1.8) : rand(.55, 1.3),
                   color,
-                  alpha: frac > 0.75 ? rand(0.75, 1) : rand(0.42, 0.85),
+                  alpha: frac > 0.75 ? rand(.58, .94) : rand(.28, .65),
                   phase: rand(0, Math.PI * 2),
                   speed: rand(1.4, 3.6)
                 });
@@ -1575,7 +1681,7 @@
         }
 
         // 3. 3D Shaded Metallic Baubles (Gold & Ice Blue / Theme Ornaments)
-        const ornamentCount = 72;
+        const ornamentCount = 52;
         for (let i = 0; i < ornamentCount; i++) {
           const t = rand(0.12, 0.94);
           const y = topY + t * treeHeight + 10;
@@ -1585,7 +1691,7 @@
           treeParticles.push({
             type: 'ornament',
             ...makeMorphTargets(Math.cos(angle) * r, y, Math.sin(angle) * r),
-            size: rand(4.5, 7.6),
+            size: rand(3.4, 6.2),
             color: pick(theme.ornaments),
             alpha: 1,
             phase: rand(0, Math.PI * 2),
@@ -1678,10 +1784,10 @@
           bokehLights.push({
             x: Math.random(),
             y: Math.random(),
-            r: rand(22, 65),
+            r: rand(1, 5),
             vx: rand(-0.00015, 0.00015),
             vy: rand(-0.00015, 0.00015),
-            alpha: rand(0.03, 0.08),
+            alpha: rand(0.05, 0.16),
             phase: rand(0, Math.PI * 2)
           });
         }
@@ -1694,7 +1800,7 @@
             x: rand(-440, 440),
             y: rand(-350, 320),
             z: rand(-340, 340),
-            size: rand(1.2, 3.4),
+            size: rand(.65, 1.8),
             vy: rand(0.55, 1.55),
             swayAmp: rand(0.25, 0.9),
             swaySpeed: rand(0.8, 2.4),
@@ -1708,12 +1814,12 @@
           crystalSnowflakes.push({
             x: Math.random(),
             y: Math.random(),
-            size: rand(6, 13),
+            size: rand(4, 9),
             vy: rand(0.0007, 0.0016),
             vx: rand(-0.0003, 0.0003),
             rot: rand(0, Math.PI * 2),
             vRot: rand(-0.015, 0.015),
-            alpha: rand(0.28, 0.65)
+            alpha: rand(0.13, 0.4)
           });
         }
       }
@@ -1830,7 +1936,7 @@
         if (beamLife <= 0) return;
         beamLife -= 0.022;
         if (beamLife <= 0) { beamLife = 0; return; }
-        const cx = width * 0.5;
+        const {cx} = sceneLayout();
         const beamW = 90 * beamLife;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
@@ -1883,8 +1989,7 @@
       }
 
       function spawnAbsorbingWishStars() {
-        const cx = width * 0.5;
-        const cy = height * 0.52;
+        const {cx, cy} = sceneLayout();
         for (let i = 0; i < 24; i++) {
           absorbingStars.push({
             x: cx + rand(-180, 180),
@@ -1937,12 +2042,20 @@
         };
       }
 
+      function sceneLayout() {
+        const portrait = width <= 900 && height >= width;
+        const compact = height <= 540 && !portrait;
+        const letter = !document.body.classList.contains('clean') &&
+          !document.getElementById('leftTypewriter').classList.contains('hidden');
+        const top = portrait && letter ? (height <= 720 ? .38 : .33) : compact ? .2 : .17;
+        const bottom = 1 - Math.max(.08, 72 / height);
+        const cx = width * (portrait || !letter ? .5 : .395);
+        const fov = 620 * Math.min(width / (portrait ? 430 : 680), height*(bottom-top)/565);
+        return {cx, cy: height*(top + (bottom-top)*.455), fov};
+      }
+
       function isClickOnTree(clientX, clientY) {
-        const isMobile = width < 760;
-        const cx = width * 0.5;
-        const cy = height * (isMobile ? 0.61 : 0.59);
-        const baseScale = Math.min(width, height) / (isMobile ? 820 : 800);
-        const fov = 560 * Math.max(0.58, Math.min(1.35, baseScale));
+        const {cx, cy, fov} = sceneLayout();
         const unitScale = (fov / (620 / zoom));
 
         const topScreenY = cy - 220 * unitScale;
@@ -1976,8 +2089,8 @@
       function drawNeonRibbon(cx, cy, fov, time) {
         if (shapeMode !== 'tree' || ribbonSpine.length < 2) return;
         const theme = THEMES[currentTheme];
-        const maxIdx = Math.floor(ribbonSpine.length * Math.min(1, lightUpProgress * 1.05));
-        if (maxIdx < 2) return;
+        const maxIdx = ribbonSpine.length;
+        const first = Math.floor(maxIdx * (1 - lightUpProgress));
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
@@ -1985,16 +2098,16 @@
         ctx.lineJoin = 'round';
 
         let prev = null;
-        for (let i = 0; i < maxIdx; i++) {
+        for (let i = first; i < maxIdx; i++) {
           const pt = ribbonSpine[i];
           const p = project(pt.x, pt.y, pt.z, fov, cx, cy);
           if (p && prev) {
             const isFront = p.depth < 620 / zoom;
-            const alpha = isFront ? 0.85 : 0.22;
+            const alpha = isFront ? 0.92 : 0.1;
 
             // Outer neon halo
             ctx.strokeStyle = theme.ribbonColor;
-            ctx.globalAlpha = alpha * 0.45;
+            ctx.globalAlpha = alpha * 0.19;
             ctx.lineWidth = Math.max(2.5, 7 * p.scale);
             ctx.beginPath();
             ctx.moveTo(prev.x, prev.y);
@@ -2004,7 +2117,7 @@
             // Bright white core
             ctx.strokeStyle = theme.ribbonCore;
             ctx.globalAlpha = alpha;
-            ctx.lineWidth = Math.max(1, 2.4 * p.scale);
+            ctx.lineWidth = Math.max(1, 1.45 * p.scale);
             ctx.beginPath();
             ctx.moveTo(prev.x, prev.y);
             ctx.lineTo(p.x, p.y);
@@ -2015,51 +2128,66 @@
         ctx.restore();
       }
 
-      function drawAurora(time) {
-        if (!auroraEnabled) return;
-        const theme = THEMES[currentTheme];
-        ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
-        for (let b = 0; b < 3; b++) {
-          const grad = ctx.createLinearGradient(0, height * 0.04, 0, height * 0.44);
-          grad.addColorStop(0, 'rgba(0,0,0,0)');
-          grad.addColorStop(0.5, theme.aurora[b % theme.aurora.length]);
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          const baseY = height * (0.14 + b * 0.06);
-          ctx.moveTo(0, baseY);
-          for (let x = 0; x <= width; x += 40) {
-            const wave = Math.sin(x * 0.004 + time * (0.45 + b * 0.15) + b * 2) * 32
-              + Math.cos(x * 0.009 - time * 0.3) * 16;
-            ctx.lineTo(x, baseY + wave);
+      // Cache the distant ridges and firs at device resolution.
+      const landscape = document.createElement('canvas');
+      function buildLandscape() {
+        landscape.width = canvas.width;
+        landscape.height = canvas.height;
+        const g = landscape.getContext('2d');
+        g.scale(dpr, dpr);
+        let seed = 1225;
+        const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+        for (let layer = 0; layer < 3; layer++) {
+          const ridge = x => {
+            const edge = Math.abs(2*x/width-1);
+            return height * (.8 + layer*.085 - edge*edge*.17
+              + Math.sin(x*.014+layer*4)*.025 + Math.sin(x*.037)*.009);
+          };
+          const shade = g.createLinearGradient(0,height*.6,0,height);
+          shade.addColorStop(0,['#244164','#102e4b','#071b32'][layer]);
+          shade.addColorStop(1,'#030a18');
+          g.fillStyle = shade;
+          g.beginPath();
+          g.moveTo(0,height);
+          for(let x=0;x<=width+4;x+=4) g.lineTo(x,ridge(x)-random()*3);
+          g.lineTo(width,height);
+          g.fill();
+          if (!layer) continue;
+          for(let x=0;x<width;x+=3+random()*10) {
+            const y=ridge(x)+4;
+            const h=(8+random()*height*.065)*layer*Math.pow(Math.abs(2*x/width-1),1.7)+6;
+            g.beginPath();
+            for(let n=0;n<7;n++){
+              const w=h*(.035+n*.022);
+              const base=y-h*(.7-n*.12);
+              g.moveTo(x,base-h*.34);
+              g.lineTo(x-w,base);
+              g.lineTo(x,base-w*.3);
+              g.lineTo(x+w,base);
+              g.closePath();
+            }
+            g.fill();
           }
-          ctx.lineTo(width, baseY + 135);
-          for (let x = width; x >= 0; x -= 40) {
-            const wave = Math.sin(x * 0.004 + time * (0.45 + b * 0.15) + b * 2) * 32;
-            ctx.lineTo(x, baseY + 110 + wave);
-          }
-          ctx.closePath();
-          ctx.fill();
         }
-        ctx.restore();
       }
 
-      function drawHorizonMountains() {
+      function drawAurora(time) {
+        if (!auroraEnabled) return;
         ctx.save();
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = 'rgba(4, 9, 22, 0.72)';
-        ctx.beginPath();
-        ctx.moveTo(0, height);
-        ctx.lineTo(0, height * 0.86);
-        const peaks = [0.12, 0.25, 0.38, 0.52, 0.68, 0.82, 0.94, 1.0];
-        const heights = [0.79, 0.85, 0.76, 0.84, 0.78, 0.86, 0.80, 0.87];
-        for (let i = 0; i < peaks.length; i++) {
-          ctx.lineTo(width * peaks[i], height * heights[i]);
+        ctx.globalCompositeOperation = 'lighter';
+        for (let b=0;b<3;b++) {
+          const x=width*(.5+.48*Math.cos(time*.16+b*2.3));
+          ctx.save();
+          ctx.translate(x,height*(.38+b*.12));
+          ctx.rotate(.32*Math.cos(b*3+time*.22));
+          ctx.scale(width*.68,height*.21);
+          const glow=ctx.createRadialGradient(0,0,0,0,0,1);
+          glow.addColorStop(0,THEMES[currentTheme].aurora[b]);
+          glow.addColorStop(1,'transparent');
+          ctx.fillStyle=glow;
+          ctx.fillRect(-1,-1,2,2);
+          ctx.restore();
         }
-        ctx.lineTo(width, height);
-        ctx.closePath();
-        ctx.fill();
         ctx.restore();
       }
 
@@ -2097,7 +2225,7 @@
       }
 
       function drawSantaSleigh(time) {
-        if (!auroraEnabled) return;
+        if (!sleighEnabled) return;
         santaX += 0.0012;
         if (santaX > 1.25) santaX = -0.35;
         if (santaX < -0.2 || santaX > 1.2) return;
@@ -2159,6 +2287,7 @@
         const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rOuter * 4.8);
         grad.addColorStop(0, '#ffffff');
         grad.addColorStop(0.22, theme.star);
+        ctx.globalAlpha = .38;
         grad.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -2166,11 +2295,11 @@
         ctx.fill();
 
         // Sharp starburst flare rays (Douyin style)
-        ctx.strokeStyle = 'rgba(235, 250, 255, 0.72)';
-        ctx.lineWidth = Math.max(1, 2.0 * p.scale);
+        ctx.strokeStyle = theme.star;
+        ctx.lineWidth = Math.max(.6, .8 * p.scale);
         for (let i = 0; i < 4; i++) {
           const a = (i * Math.PI) / 4 + time * 0.22;
-          const rayLen = (i % 2 === 0 ? 64 : 40) * p.scale * pulse;
+          const rayLen = (i % 2 === 0 ? 48 : 29) * p.scale * pulse;
           ctx.beginPath();
           ctx.moveTo(p.x - Math.cos(a) * rayLen, p.y - Math.sin(a) * rayLen);
           ctx.lineTo(p.x + Math.cos(a) * rayLen, p.y + Math.sin(a) * rayLen);
@@ -2179,7 +2308,11 @@
 
         ctx.translate(p.x, p.y);
         ctx.rotate(Math.sin(time * 1.1) * 0.14);
-        ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = theme.star;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = theme.star;
         ctx.beginPath();
         for (let i = 0; i < 10; i++) {
           const r = i % 2 === 0 ? rOuter : rInner;
@@ -2233,7 +2366,10 @@
       let lastAutoFirework = 0;
       let lastPartySwitch = 0;
 
+      let previousFrame = 0;
       function animate(now) {
+        const step = Math.min(4, (now - previousFrame) * .06);
+        previousFrame = now;
         const time = now * 0.001;
 
         if (partyMode && now - lastPartySwitch > 2400) {
@@ -2245,11 +2381,13 @@
         const theme = THEMES[currentTheme];
 
         if (giftOpened && !lightUpDone) {
-          lightUpProgress += 0.012;
+          lightUpProgress += .009 * step;
           if (lightUpProgress >= 1) {
             lightUpProgress = 1;
             lightUpDone = true;
-            spawnFirework(width * 0.5, height * 0.24, true);
+            const view = sceneLayout();
+            const star = project(0, -214, 0, view.fov, view.cx, view.cy);
+            if (star) spawnFirework(star.x, star.y, true);
           }
         }
 
@@ -2264,12 +2402,16 @@
         }
 
         if (!isDragging) {
-          const baseVel = partyMode ? 0.014 : 0.0045;
-          if (autoRotate) {
-            rotY += velY;
+          const baseVel = partyMode ? 0.014 : 0.0026;
+          if (autoRotate && shapeMode === 'heart') {
+            const delta = .22 * Math.sin(time * .85) - rotY;
+            rotY += Math.atan2(Math.sin(delta), Math.cos(delta)) * (1 - Math.pow(.93, step));
+            velY = 0;
+          } else if (autoRotate) {
+            rotY += velY * step;
             velY += (baseVel - velY) * 0.04;
           } else {
-            rotY += velY;
+            rotY += velY * step;
             velY *= 0.92;
           }
         }
@@ -2304,7 +2446,7 @@
         ctx.restore();
 
         drawAurora(time);
-        drawHorizonMountains();
+        ctx.drawImage(landscape, 0, 0, width, height);
         drawSkyLanterns(time);
 
         for (let i = 0; i < bgStars.length; i++) {
@@ -2345,13 +2487,16 @@
           ctx.restore();
         }
 
+        if (!giftOpened) {
+          for (const cs of crystalSnowflakes) {
+            drawCrystalSnowflake(cs.x * width, ((cs.y + cs.vy * time * 60) % 1) * height, cs.size, cs.rot + time*.2, cs.alpha);
+          }
+          requestAnimationFrame(animate);
+          return;
+        }
         drawSantaSleigh(time);
 
-        const isMobile = width < 760;
-        const cx = width * 0.5;
-        const cy = height * (isMobile ? 0.61 : 0.59);
-        const baseScale = Math.min(width, height) / (isMobile ? 820 : 800);
-        const fov = 560 * Math.max(0.58, Math.min(1.35, baseScale));
+        const {cx, cy, fov} = sceneLayout();
 
         drawPartyLasers(time);
         drawSuperBeam();
@@ -2359,7 +2504,7 @@
 
         const litThresholdY = 225 - lightUpProgress * 445;
         const energyWaveY = 240 - ((time * 165) % 560);
-        const lerpRate = shapeMode === 'tornado' ? 0.095 : 0.075;
+        const lerpRate = 1 - Math.pow(shapeMode === 'tornado' ? .905 : .925, step);
         const projected = [];
         for (let i = 0; i < treeParticles.length; i++) {
           const pt = treeParticles[i];
@@ -2375,7 +2520,7 @@
           const p = project(pt.x, pt.y, pt.z, fov, cx, cy);
           if (p) projected.push({ pt, p });
         }
-        projected.sort((a, b) => b.p.depth - a.p.depth);
+        // Additive particles can be drawn in any order.
 
         const beatScale = 1 + audioLevel * 0.55;
 
@@ -2386,13 +2531,11 @@
           const { pt, p } = projected[i];
           if (pt.type === 'ornament') continue;
           const waveDist = Math.abs(pt.y - energyWaveY);
-          const waveBoost = waveDist < 26 ? (1 - waveDist / 26) : 0;
+          const waveBoost = Math.max(0, 1 - waveDist / 42) * .23;
           const twinkle = 0.65 + 0.35 * Math.sin(time * pt.speed + pt.phase);
           const radius = Math.max(0.6, pt.size * p.scale * (beatScale + waveBoost * 0.85));
           ctx.globalAlpha = Math.min(1, pt.alpha * twinkle * (1 + audioLevel * 0.35 + waveBoost * 0.6));
-          ctx.fillStyle = waveBoost > 0.55
-            ? '#ffffff'
-            : (shapeMode === 'heart' && pt.type === 'foliage'
+          ctx.fillStyle = (shapeMode === 'heart' && pt.type === 'foliage'
               ? (i % 2 === 0 ? '#ff4d6d' : '#ff8fa3')
               : pt.color);
           ctx.beginPath();
@@ -2406,7 +2549,7 @@
             const p = project(o.x, o.y, o.z, fov, cx, cy);
             if (!p) continue;
             ctx.fillStyle = o.color;
-            ctx.globalAlpha = 0.4 + 0.45 * Math.sin(time * 2.5 + o.phase);
+            ctx.globalAlpha = .14 + .13 * Math.sin(time * 2.5 + o.phase);
             ctx.beginPath();
             ctx.arc(p.x, p.y, o.size * p.scale * beatScale, 0, Math.PI * 2);
             ctx.fill();
@@ -2454,7 +2597,7 @@
           const fz = Math.sin(f.angle) * f.radius;
           const p = project(fx, f.y, fz, fov, cx, cy);
           if (!p) continue;
-          const glow = 0.4 + 0.6 * Math.sin(time * 3 + f.phase);
+          const glow = .4 + .39 * Math.sin(time * 3 + f.phase);
           ctx.fillStyle = theme.star;
           ctx.globalAlpha = glow * 0.85;
           ctx.beginPath();
@@ -2470,7 +2613,7 @@
           ctx.globalCompositeOperation = 'lighter';
           for (let i = 0; i < snowParticles.length; i++) {
             const sn = snowParticles[i];
-            sn.y += sn.vy;
+            sn.y += sn.vy * step;
             sn.x += Math.sin(time * sn.swaySpeed + sn.phase) * sn.swayAmp;
             if (sn.y > 320) {
               sn.y = -350;
@@ -2487,7 +2630,7 @@
 
           for (let i = 0; i < crystalSnowflakes.length; i++) {
             const cs = crystalSnowflakes[i];
-            cs.y += cs.vy;
+            cs.y += cs.vy * step;
             cs.x += cs.vx + Math.sin(time + i) * 0.0002;
             cs.rot += cs.vRot;
             if (cs.y > 1.05) {
@@ -2675,7 +2818,7 @@
           document.getElementById('floatingStage').classList.remove('open');
           document.getElementById('revealBar').classList.remove('open');
         }
-        spawnFirework(width * 0.5, height * 0.48, true);
+        spawnFirework(sceneLayout().cx, sceneLayout().cy, true);
       });
 
       const btnRotate = document.getElementById('btnRotate');
@@ -2700,6 +2843,11 @@
       btnAurora.addEventListener('click', () => {
         auroraEnabled = !auroraEnabled;
         btnAurora.classList.toggle('active', auroraEnabled);
+      });
+
+      document.getElementById('btnSleigh').addEventListener('click', e => {
+        sleighEnabled = !sleighEnabled;
+        e.currentTarget.classList.toggle('active', sleighEnabled);
       });
 
       const btnLanterns = document.getElementById('btnLanterns');
@@ -2788,6 +2936,7 @@
       });
 
       function toggleUI(hide) {
+        document.body.classList.toggle('clean', hide);
         controls.classList.toggle('hidden', hide);
         if (hide) {
           if (hint) hint.classList.add('hidden');
@@ -3018,6 +3167,7 @@
       document.getElementById('btnOpenGift').addEventListener('click', () => {
         if (giftOpened) return;
         giftOpened = true;
+        document.body.classList.add('unwrapped');
         document.getElementById('giftCover').classList.add('opened');
         triggerLightUp();
         startLeftTypewriter();
