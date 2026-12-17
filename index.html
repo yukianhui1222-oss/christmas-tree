@@ -850,7 +850,7 @@
       .left-letter-tools { margin-top:3px }
       .mini-pill { padding:3px 6px; font-size:11px }
     }
-    #skip,#camStatus {position:fixed;z-index:45;right:16px;top:16px;color:#ffedca;background:#071529da;border:1px solid #f5d39466}
+    #skip {position:fixed;z-index:45;right:16px;top:16px;color:#ffedca;background:#071529da;border:1px solid #f5d39466}
     #skip,[hidden]{display:none!important}
     body.intro #skip{display:block!important}
     body.intro :is(.header,.controls,.left-typewriter){opacity:0;pointer-events:none;visibility:hidden}
@@ -873,7 +873,14 @@
     #apply{margin-top:20px;background:#f4d59e;color:#17293f;padding:10px 20px;font-size:14px}
     #dismiss{position:absolute;right:15px;top:10px;font-size:25px;background:none;color:#eedcb9;border:0;cursor:pointer}
     .header h1{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
-    #camStatus{top:auto;bottom:88px}
+    #camPanel{position:fixed;z-index:18;right:12px;bottom:88px;width:190px;padding:8px;border-radius:16px;border:1px solid #eed59d55;background:#071529f2;color:#e0f3ff;text-align:center;font-size:12px}
+    #camView{position:relative;overflow:hidden;border-radius:10px;background:#040c19;transform:scaleX(-1);width:fit-content;max-width:100%;margin:auto}
+    #camVideo{display:block;max-width:100%;height:auto;max-height:25dvh}
+    #camMarks{position:absolute;inset:0;pointer-events:none}
+    #camText{display:block;line-height:1.6;margin:6px 0;overflow-wrap:anywhere}
+    #camStatus{color:#ffe1a1;border:1px solid #ffe1a144;padding:6px 12px}
+    .controls:has(.more-drawer.open){z-index:19}
+    @media(max-width:760px){#camPanel{width:128px;right:6px;bottom:78px;padding:5px;font-size:11px}#camVideo{max-height:19dvh}}
     @media(max-width:760px){.more-drawer{padding:12px;max-height:64dvh}.more-drawer .btn{padding:8px}.more-drawer h3{font-size:12px}}
     @media(prefers-reduced-motion:reduce){.gift-cover.opened{transition:none}}
   </style>
@@ -907,7 +914,14 @@
   </div>
 
   <button id="skip" class="btn">跳过开场 ›</button>
-  <button id="camStatus" class="btn" hidden></button>
+  <aside id="camPanel" hidden aria-label="手势控制">
+    <div id="camView" hidden>
+      <video id="camVideo" muted playsinline autoplay></video>
+      <canvas id="camMarks" width="320" height="240" aria-hidden="true"></canvas>
+    </div>
+    <output id="camText"></output>
+    <button id="camStatus" class="btn">关闭摄像头</button>
+  </aside>
   <input type="file" id="photoFiles" hidden multiple accept="image/png,image/jpeg,image/webp">
   <dialog id="studio">
     <form id="studioForm">
@@ -3736,84 +3750,193 @@
       }
 
       // Hand landmarks stay in this page. Stop capture on tab switch or user request.
-      const video=document.createElement('video');
+      const video=el('camVideo');
+      const camPanel=el('camPanel'), camText=el('camText'), marks=el('camMarks');
       video.muted=true;
-      video.playsInline=true;
-      let detector=null, cameraRun=0, cameraTimer;
+      let detector=null, cameraRun=0, cameraTimer, cameraTimeout;
       function stopCamera(){
         cameraRun++;
         clearTimeout(cameraTimer);
+        clearTimeout(cameraTimeout);
         video.srcObject?.getTracks().forEach(track=>track.stop());
+        video.pause();
         video.srcObject=null;
+        camPanel.hidden=el('camView').hidden=true;
+        el('camera').classList.remove('active');
         detector?.close();
         detector=null;
-        el('camStatus').hidden=true;
-        el('camera').classList.remove('active');
       }
       el('camStatus').onclick=stopCamera;
       document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
       window.addEventListener('pagehide',stopCamera);
-      function recognize(hands){
+
+      function classifyHands(result,w,h){
+        // Use image pixels for distances. MediaPipe normalizes each axis separately.
+        const hands=result.landmarks.map(hand=>hand.map(p=>({x:p.x*w,y:p.y*h})));
         const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+        const palm=hand=>Math.max(distance(hand[0],hand[9]),distance(hand[5],hand[17]));
         if(hands.length===2){
-          const [l,r]=hands;
-          const scale=(distance(l[0],l[9])+distance(r[0],r[9]))/2;
-          if(distance(l[8],r[8])<scale*.7 && distance(l[4],r[4])<scale*.7 &&
-              l[8].y<l[4].y && r[8].y<r[4].y)return 'heart';
-          return '';
+          const [a,b]=hands;
+          const unit=(palm(a)+palm(b))/2;
+          if(distance(a[8],b[8])<unit*.86 && distance(a[4],b[4])<unit*.86 &&
+             a[4].y-a[8].y>unit*.24 && b[4].y-b[8].y>unit*.24 &&
+             distance(a[0],b[0])>unit*.85)return 'heart';
         }
-        const h=hands[0];
-        if(!h)return '';
-        const fingers=[8,12,16,20].filter(i=>distance(h[i],h[0])>distance(h[i-2],h[0])*1.2);
-        return fingers.length===4?'explode':fingers.length===0?'tree':'';
+        const poses=hands.map((hand,i)=>{
+          const guess=result.gestures[i]?.[0];
+          if(guess?.score>=.55 && guess.categoryName!=='None'){
+            return ({Open_Palm:'explode',Closed_Fist:'tree'})[guess.categoryName] || '';
+          }
+          // Fall back to finger straightness for uncertain or partly occluded poses.
+          const joints=result.worldLandmarks?.[i] || hand;
+          const length=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,(a.z||0)-(b.z||0));
+          let straight=0, curled=0;
+          for(const tip of [8,12,16,20]){
+            const path=length(joints[tip-3],joints[tip-2])+length(joints[tip-2],joints[tip-1])+length(joints[tip-1],joints[tip]);
+            const ratio=length(joints[tip-3],joints[tip])/path;
+            const reach=length(joints[tip],joints[0])/length(joints[tip-2],joints[0]);
+            if(ratio>.88 && reach>1.1)straight++;
+            if(ratio<.76 && reach<1.03)curled++;
+          }
+          if(straight>=3 && !curled)return 'explode';
+          if(curled===4 && distance(hand[4],hand[5])<palm(hand)*.92)return 'tree';
+          return '';
+        });
+        const valid=poses.filter(Boolean);
+        return valid.length && valid.every(p=>p===valid[0]) ? valid[0] : '';
       }
+
+      function drawTracking(hands,matched){
+        const g=marks.getContext('2d');
+        const w=marks.width,h=marks.height;
+        g.clearRect(0,0,w,h);
+        g.strokeStyle=matched?'#ffdf79':'#95faff';
+        g.fillStyle='white';
+        g.lineWidth=w/145;
+        for(const points of hands){
+          g.beginPath();
+          for(const chain of [[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[17,0]]){
+            chain.forEach((index,i)=>{
+              const p=points[index];
+              if(i===0)g.moveTo(p.x*w,p.y*h);
+              else g.lineTo(p.x*w,p.y*h);
+            });
+          }
+          g.stroke();
+          for(const p of points){
+            g.beginPath();
+            g.arc(p.x*w,p.y*h,w/95,0,2*Math.PI);
+            g.fill();
+          }
+        }
+      }
+
       async function startCamera(){
         const run=++cameraRun;
-        const status=el('camStatus');
-        status.hidden=false;
-        status.textContent='加载手势模型中 · 取消';
+        camPanel.hidden=false;
+        el('camStatus').textContent='取消';
         el('camera').classList.add('active');
-        const fail=()=>{
+        const status=text=>{if(camText.textContent!==text)camText.textContent=text};
+        function fail(message){
           if(run!==cameraRun)return;
           stopCamera();
-          showToast('手势未开启，请检查网络、HTTPS 和摄像头权限');
-        };
+          showToast(message);
+        }
+        if(!navigator.mediaDevices?.getUserMedia){
+          fail('当前浏览器不支持摄像头，请用系统浏览器打开 HTTPS 页面');
+          return;
+        }
+        let failure='识别模型加载失败，请检查网络后重试';
         try{
-          if(!navigator.mediaDevices?.getUserMedia)throw Error();
+          status('正在加载手势模型…');
+          cameraTimeout=setTimeout(()=>fail('加载超时，请检查网络后重试'),45000);
           const root='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304';
-          const {HandLandmarker,FilesetResolver}=await import(root+'/vision_bundle.mjs');
+          const {GestureRecognizer,FilesetResolver}=await import(root+'/vision_bundle.mjs');
+          if(run!==cameraRun)return;
           const files=await FilesetResolver.forVisionTasks(root+'/wasm');
           if(run!==cameraRun)return;
-          const model=await HandLandmarker.createFromOptions(files,{
-            baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},
-            runningMode:'VIDEO',numHands:2
+          const model=await GestureRecognizer.createFromOptions(files,{
+            baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task'},
+            runningMode:'VIDEO',numHands:2,
+            minHandDetectionConfidence:.45,minHandPresenceConfidence:.45,minTrackingConfidence:.5
           });
           if(run!==cameraRun){model.close();return}
           detector=model;
-          const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:480},audio:false});
+          clearTimeout(cameraTimeout);
+          status('请允许摄像头访问');
+          failure='摄像头无法打开，请检查权限或关闭其他占用摄像头的应用';
+          const stream=await navigator.mediaDevices.getUserMedia({
+            video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false
+          });
           if(run!==cameraRun){stream.getTracks().forEach(t=>t.stop());return}
+          status('等待摄像头画面…');
+          el('camStatus').textContent='关闭摄像头';
+          el('camView').hidden=false;
           video.srcObject=stream;
-          stream.getVideoTracks()[0].onended=fail;
+          stream.getVideoTracks()[0].onended=()=>fail('摄像头已断开，请重新开启');
+          failure='未收到摄像头画面，请重新开启';
+          cameraTimeout=setTimeout(()=>fail('摄像头没有画面，请重新开启'),10000);
           await video.play();
-          let prev='',stable=0;
+          if(run!==cameraRun)return;
+          clearTimeout(cameraTimeout);
+
+          const labels={tree:'握拳 · 聚成树',explode:'张手 · 散开',heart:'比心 · 爱心'};
+          let lastFrame=-1,lastFresh=performance.now(),lastSeen=0;
+          let samples=[],held='';
           function scan(){
             if(run!==cameraRun)return;
+            const now=performance.now();
+            if(video.readyState<2 || !video.videoWidth || !video.videoHeight || video.currentTime===lastFrame){
+              if(now-lastFresh>6000)return fail('摄像头画面停滞，请关闭其他相机应用后重试');
+              if(now-lastFresh>1000)status('等待新画面…');
+              cameraTimer=setTimeout(scan,50);
+              return;
+            }
+            lastFrame=video.currentTime;
+            lastFresh=now;
             try{
-              const gesture=recognize(detector.detectForVideo(video,performance.now()).landmarks);
-              stable=gesture===prev?stable+1:1;
-              prev=gesture;
-              status.textContent=(gesture?SHAPE_LABELS[gesture]:'手势识别中')+' · 关闭摄像头';
-              if(gesture && stable===4 && gesture!==shapeMode && !studio.open && introStart===null){
-                closeTreeAndHide();
-                shapeMode=gesture;
-                btnShape.textContent=SHAPE_LABELS[gesture];
-                playSparkleChime();
+              const result=model.recognizeForVideo(video,now);
+              const gesture=classifyHands(result,video.videoWidth,video.videoHeight);
+              const height=Math.round(marks.width*video.videoHeight/video.videoWidth);
+              if(marks.height!==height)marks.height=height;
+              drawTracking(result.landmarks,gesture);
+              if(gesture)lastSeen=now;
+              if(now-lastSeen>400)held='';
+              // Require three matching fresh frames. Ignore a single missed detection.
+              samples=samples.filter(s=>now-s.time<950).slice(-3);
+              samples.push({pose:gesture,time:now});
+              const votes=samples.filter(s=>s.pose===gesture);
+              const ready=gesture && votes.length>=3 && now-votes[0].time>=145;
+              if(studio.open || wishModal.classList.contains('open') || introStart!==null){
+                samples=[];
+                held='';
+                status('动画或弹窗结束后继续');
+              }else if(ready){
+                status(held===gesture && shapeMode!==gesture?'请放下手再做动作':labels[gesture]);
+                if(held!==gesture){
+                  held=gesture;
+                  samples=[];
+                  closeTreeAndHide();
+                  shapeMode=gesture;
+                  btnShape.textContent=SHAPE_LABELS[gesture];
+                  const view=sceneLayout();
+                  spawnFirework(view.cx,view.cy,false);
+                  playSparkleChime();
+                }
+              }else if(gesture){
+                status(held===gesture?labels[gesture]:'请保持动作…');
+              }else if(!result.landmarks.length){
+                status('未检测到手 · 请露出手腕');
+              }else{
+                status(result.landmarks.length===2?'双手指尖靠拢比心':'请张开手掌或握拳');
               }
-              cameraTimer=setTimeout(scan,125);
-            }catch{fail()}
+              cameraTimer=setTimeout(scan,Math.max(12,75-(performance.now()-now)));
+            }catch{fail('手势分析中断，请重新开启或换用系统浏览器')}
           }
           scan();
-        }catch{fail()}
+        }catch(error){
+          fail(error.name==='NotAllowedError'?'摄像头权限被拒绝，请在浏览器中允许访问':failure);
+        }
       }
 
       function setupDrawer(){
@@ -3854,8 +3977,8 @@
           showToast('轻触流星，接住祝福');
         },first);
         add('camera','手势控制',()=>{
-          if(!el('camStatus').hidden)return stopCamera();
-          panel('用手势控制星光','张开手掌散开，握拳聚合。双手食指在上、拇指在下，指尖相接比心。保持约半秒。\n需联网加载识别模型并授权摄像头。画面在本机处理，可随时关闭。',[],'开启摄像头',startCamera);
+          if(!el('camPanel').hidden)return stopCamera();
+          panel('用手势控制星光','先对着镜头张开手掌，星光会散开。握拳让它聚成树。双手比心时，食指在上、拇指在下，指尖靠拢。每个动作稍停一下。\n需联网加载模型并授权摄像头。右下角会显示镜像预览，画面只在本机处理，不录制、不上传。',[],'开启摄像头',startCamera);
         },first);
         heading('主题',first);
         moreDrawer.querySelector('.divider').remove();
