@@ -874,13 +874,16 @@
     #dismiss{position:absolute;right:15px;top:10px;font-size:25px;background:none;color:#eedcb9;border:0;cursor:pointer}
     .header h1{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
     #camPanel{position:fixed;z-index:18;right:12px;bottom:88px;width:190px;padding:8px;border-radius:16px;border:1px solid #eed59d55;background:#071529f2;color:#e0f3ff;text-align:center;font-size:12px}
-    #camView{position:relative;overflow:hidden;border-radius:10px;background:#040c19;transform:scaleX(-1);width:fit-content;max-width:100%;margin:auto}
-    #camVideo{display:block;max-width:100%;height:auto;max-height:25dvh}
-    #camMarks{position:absolute;inset:0;pointer-events:none}
+    #camView{position:relative;overflow:hidden;border-radius:10px;background:#040c19;aspect-ratio:4/3;width:100%;margin:auto}
+    #camVideo,#camMarks{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+    #camView.mirror{transform:scaleX(-1)}
+    #camPanel .btn{padding:6px 8px;font-size:12px}
+    #camRetry,#camSwitch{margin-bottom:4px;background:#204261}
     #camText{display:block;line-height:1.6;margin:6px 0;overflow-wrap:anywhere}
     #camStatus{color:#ffe1a1;border:1px solid #ffe1a144;padding:6px 12px}
     .controls:has(.more-drawer.open){z-index:19}
-    @media(max-width:760px){#camPanel{width:128px;right:6px;bottom:78px;padding:5px;font-size:11px}#camVideo{max-height:19dvh}}
+    @media(max-width:760px){#camPanel{width:144px;right:6px;bottom:78px;padding:5px;font-size:11px}}
+    @media(max-height:490px){#camPanel{width:136px;bottom:68px;max-height:75dvh;overflow:auto}}
     @media(max-width:760px){.more-drawer{padding:12px;max-height:64dvh}.more-drawer .btn{padding:8px}.more-drawer h3{font-size:12px}}
     @media(prefers-reduced-motion:reduce){.gift-cover.opened{transition:none}}
   </style>
@@ -916,10 +919,12 @@
   <button id="skip" class="btn">跳过开场 ›</button>
   <aside id="camPanel" hidden aria-label="手势控制">
     <div id="camView" hidden>
-      <video id="camVideo" muted playsinline autoplay></video>
+      <video id="camVideo" muted playsinline webkit-playsinline autoplay disablepictureinpicture></video>
       <canvas id="camMarks" width="320" height="240" aria-hidden="true"></canvas>
     </div>
     <output id="camText"></output>
+    <button id="camSwitch" class="btn" hidden>切换镜头</button>
+    <button id="camRetry" class="btn" hidden>重试</button>
     <button id="camStatus" class="btn">关闭摄像头</button>
   </aside>
   <input type="file" id="photoFiles" hidden multiple accept="image/png,image/jpeg,image/webp">
@@ -3754,6 +3759,10 @@
       const camPanel=el('camPanel'), camText=el('camText'), marks=el('camMarks');
       video.muted=true;
       let detector=null, cameraRun=0, cameraTimer, cameraTimeout;
+      let facing='user', nextDevice='';
+      const camView=el('camView'), retry=el('camRetry'), flip=el('camSwitch');
+      const frame=document.createElement('canvas');
+      const frameCtx=frame.getContext('2d',{willReadFrequently:true});
       function stopCamera(){
         cameraRun++;
         clearTimeout(cameraTimer);
@@ -3761,12 +3770,20 @@
         video.srcObject?.getTracks().forEach(track=>track.stop());
         video.pause();
         video.srcObject=null;
+        marks.getContext('2d').clearRect(0,0,marks.width,marks.height);
+        frame.width=1;
+        retry.hidden=flip.hidden=true;
         camPanel.hidden=el('camView').hidden=true;
         el('camera').classList.remove('active');
         detector?.close();
         detector=null;
       }
       el('camStatus').onclick=stopCamera;
+      retry.onclick=()=>startCamera();
+      flip.onclick=()=>{
+        facing=facing==='user'?'environment':'user';
+        startCamera(nextDevice);
+      };
       document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
       window.addEventListener('pagehide',stopCamera);
 
@@ -3809,7 +3826,7 @@
       function drawTracking(hands,matched){
         const g=marks.getContext('2d');
         const w=marks.width,h=marks.height;
-        g.clearRect(0,0,w,h);
+        g.drawImage(frame,0,0,w,h);
         g.strokeStyle=matched?'#ffdf79':'#95faff';
         g.fillStyle='white';
         g.lineWidth=w/145;
@@ -3831,112 +3848,189 @@
         }
       }
 
-      async function startCamera(){
-        const run=++cameraRun;
+      async function startCamera(deviceId=''){
+        stopCamera();
+        const run=cameraRun;
+        const active=()=>run===cameraRun;
         camPanel.hidden=false;
         el('camStatus').textContent='取消';
         el('camera').classList.add('active');
-        const status=text=>{if(camText.textContent!==text)camText.textContent=text};
+        const status=text=>{if(active() && camText.textContent!==text)camText.textContent=text};
         function fail(message){
-          if(run!==cameraRun)return;
+          if(!active())return;
           stopCamera();
-          showToast(message);
+          camPanel.hidden=retry.hidden=false;
+          el('camStatus').textContent='关闭';
+          camText.textContent=message;
         }
         if(!navigator.mediaDevices?.getUserMedia){
-          fail('当前浏览器不支持摄像头，请用系统浏览器打开 HTTPS 页面');
+          fail('当前页面不支持摄像头，请在 Safari 或 Chrome 打开 HTTPS 链接');
           return;
         }
-        let failure='识别模型加载失败，请检查网络后重试';
+        status('请允许访问摄像头');
+        let stream;
         try{
-          status('正在加载手势模型…');
-          cameraTimeout=setTimeout(()=>fail('加载超时，请检查网络后重试'),45000);
-          const root='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304';
-          const {GestureRecognizer,FilesetResolver}=await import(root+'/vision_bundle.mjs');
-          if(run!==cameraRun)return;
-          const files=await FilesetResolver.forVisionTasks(root+'/wasm');
-          if(run!==cameraRun)return;
-          const model=await GestureRecognizer.createFromOptions(files,{
-            baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task'},
-            runningMode:'VIDEO',numHands:2,
-            minHandDetectionConfidence:.45,minHandPresenceConfidence:.45,minTrackingConfidence:.5
+          // Request access directly from the button click, before any model downloads.
+          const source=deviceId ? {deviceId:{exact:deviceId}} : {facingMode:{ideal:facing}};
+          stream=await navigator.mediaDevices.getUserMedia({
+            video:{...source,width:{ideal:640},height:{ideal:480}},audio:false
           });
-          if(run!==cameraRun){model.close();return}
-          detector=model;
-          clearTimeout(cameraTimeout);
-          status('请允许摄像头访问');
-          failure='摄像头无法打开，请检查权限或关闭其他占用摄像头的应用';
-          const stream=await navigator.mediaDevices.getUserMedia({
-            video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false
-          });
-          if(run!==cameraRun){stream.getTracks().forEach(t=>t.stop());return}
-          status('等待摄像头画面…');
-          el('camStatus').textContent='关闭摄像头';
-          el('camView').hidden=false;
-          video.srcObject=stream;
-          stream.getVideoTracks()[0].onended=()=>fail('摄像头已断开，请重新开启');
-          failure='未收到摄像头画面，请重新开启';
-          cameraTimeout=setTimeout(()=>fail('摄像头没有画面，请重新开启'),10000);
+        }catch(error){
+          const reasons={
+            NotAllowedError:'没有摄像头权限，请在浏览器网站设置中允许访问',
+            NotFoundError:'没有找到摄像头，请检查设备连接',
+            NotReadableError:'摄像头无法启动，请关闭其他相机应用再试',
+            OverconstrainedError:'此镜头不可用，请重试'
+          };
+          fail(reasons[error.name] || '摄像头无法启动，请用系统浏览器打开链接');
+          return;
+        }
+        if(!active()){stream.getTracks().forEach(t=>t.stop());return}
+        const track=stream.getVideoTracks()[0];
+        if(!track){stream.getTracks().forEach(t=>t.stop());fail('未收到视频轨道');return}
+        const settings=track.getSettings?.() || {};
+        facing=settings.facingMode || facing;
+        camView.classList.toggle('mirror',facing!=='environment');
+        camView.hidden=false;
+        status('等待摄像头画面…');
+        el('camStatus').textContent='关闭摄像头';
+        track.onended=()=>fail('摄像头已断开，请重试');
+        nextDevice='';
+        flip.hidden=false;
+        navigator.mediaDevices.enumerateDevices?.().then(devices=>{
+          if(!active())return;
+          const inputs=devices.filter(d=>d.kind==='videoinput' && d.deviceId);
+          const i=inputs.findIndex(d=>d.deviceId===settings.deviceId);
+          if(inputs.length>1 && i>=0)nextDevice=inputs[(i+1)%inputs.length].deviceId;
+          if(inputs.length===1 && !settings.facingMode)flip.hidden=true;
+        }).catch(()=>{});
+        video.muted=true;
+        video.playsInline=true;
+        video.srcObject=stream;
+        cameraTimeout=setTimeout(()=>fail('没有收到视频，请检查镜头或换用系统浏览器'),10000);
+        try{
           await video.play();
-          if(run!==cameraRun)return;
-          clearTimeout(cameraTimeout);
+        }catch{
+          fail('浏览器阻止了视频播放，请点重试或在系统浏览器中打开');
+          return;
+        }
+        if(!active())return;
+        clearTimeout(cameraTimeout);
+        let model=null,loading=false,modelError='',darkSince=null;
+        async function loadModel(){
+          loading=true;
+          cameraTimeout=setTimeout(()=>fail('识别模型加载超时，请检查网络再试'),45000);
+          try{
+            const root='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304';
+            const {GestureRecognizer,FilesetResolver}=await import(root+'/vision_bundle.mjs');
+            if(!active())return;
+            const files=await FilesetResolver.forVisionTasks(root+'/wasm');
+            if(!active())return;
+            const instance=await GestureRecognizer.createFromOptions(files,{
+              baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task'},
+              runningMode:'VIDEO',numHands:2,
+              minHandDetectionConfidence:.45,minHandPresenceConfidence:.45,minTrackingConfidence:.5
+            });
+            if(!active()){instance.close();return}
+            detector=model=instance;
+            clearTimeout(cameraTimeout);
+          }catch{
+            if(!active())return;
+            clearTimeout(cameraTimeout);
+            retry.hidden=false;
+            modelError='预览已开启，识别模型下载失败，请检查网络并重试';
+          }
+        }
 
-          const labels={tree:'握拳 · 聚成树',explode:'张手 · 散开',heart:'比心 · 爱心'};
-          let lastFrame=-1,lastFresh=performance.now(),lastSeen=0;
-          let samples=[],held='';
-          function scan(){
-            if(run!==cameraRun)return;
-            const now=performance.now();
-            if(video.readyState<2 || !video.videoWidth || !video.videoHeight || video.currentTime===lastFrame){
-              if(now-lastFresh>6000)return fail('摄像头画面停滞，请关闭其他相机应用后重试');
-              if(now-lastFresh>1000)status('等待新画面…');
-              cameraTimer=setTimeout(scan,50);
+        const labels={tree:'握拳 · 聚成树',explode:'张手 · 散开',heart:'比心 · 爱心'};
+        let lastFrame=-1,lastFresh=performance.now(),lastSeen=0;
+        let samples=[],held='';
+        function scan(){
+          if(run!==cameraRun)return;
+          const now=performance.now();
+          if(video.readyState<2 || !video.videoWidth || !video.videoHeight || video.currentTime===lastFrame){
+            if(now-lastFresh>6000)return fail('摄像头画面停滞，请关闭其他相机应用后重试');
+            if(now-lastFresh>1000)status('等待新画面…');
+            cameraTimer=setTimeout(scan,50);
+            return;
+          }
+          lastFrame=video.currentTime;
+          lastFresh=now;
+          try{
+            // Display and classify the same, correctly oriented frame. Avoid relying
+            // on the browser's composited video layer for the mirrored preview.
+            const scale=Math.min(1,640/Math.max(video.videoWidth,video.videoHeight));
+            const w=Math.round(video.videoWidth*scale),h=Math.round(video.videoHeight*scale);
+            if(frame.width!==w || frame.height!==h){
+              frame.width=w;frame.height=h;
+              marks.width=w;marks.height=h;
+              camView.style.aspectRatio=w+'/'+h;
+              camView.style.width='min(100%, '+(23*w/h)+'dvh)';
+            }
+            frameCtx.drawImage(video,0,0,w,h);
+            const pixels=frameCtx.getImageData(0,0,w,h).data;
+            let peak=0;
+            for(let y=6;y<h;y+=12)for(let x=6;x<w;x+=12){
+              const i=(y*w+x)*4;
+              peak=Math.max(peak,pixels[i]+pixels[i+1]+pixels[i+2]);
+            }
+            if(peak<45 || track.muted){
+              darkSince??=now;
+              samples=[];
+              drawTracking([],false);
+              if(now-darkSince>1200){
+                status('画面太暗或镜头被遮挡，请检查遮挡、补光或切换镜头');
+                retry.hidden=false;
+              }
+              cameraTimer=setTimeout(scan,120);
               return;
             }
-            lastFrame=video.currentTime;
-            lastFresh=now;
-            try{
-              const result=model.recognizeForVideo(video,now);
-              const gesture=classifyHands(result,video.videoWidth,video.videoHeight);
-              const height=Math.round(marks.width*video.videoHeight/video.videoWidth);
-              if(marks.height!==height)marks.height=height;
-              drawTracking(result.landmarks,gesture);
-              if(gesture)lastSeen=now;
-              if(now-lastSeen>400)held='';
-              // Require three matching fresh frames. Ignore a single missed detection.
-              samples=samples.filter(s=>now-s.time<950).slice(-3);
-              samples.push({pose:gesture,time:now});
-              const votes=samples.filter(s=>s.pose===gesture);
-              const ready=gesture && votes.length>=3 && now-votes[0].time>=145;
-              if(studio.open || wishModal.classList.contains('open') || introStart!==null){
+            darkSince=null;
+            retry.hidden=!modelError;
+            if(!model){
+              drawTracking([],false);
+              status(modelError || '已收到画面 · 加载手势模型中');
+              if(!loading)loadModel();
+              cameraTimer=setTimeout(scan,80);
+              return;
+            }
+            const result=model.recognizeForVideo(frame,now);
+            const gesture=classifyHands(result,w,h);
+            drawTracking(result.landmarks,gesture);
+            if(gesture)lastSeen=now;
+            if(now-lastSeen>400)held='';
+            // Require three matching fresh frames. Ignore a single missed detection.
+            samples=samples.filter(s=>now-s.time<950).slice(-3);
+            samples.push({pose:gesture,time:now});
+            const votes=samples.filter(s=>s.pose===gesture);
+            const ready=gesture && votes.length>=3 && now-votes[0].time>=145;
+            if(studio.open || wishModal.classList.contains('open') || introStart!==null){
+              samples=[];
+              held='';
+              status('动画或弹窗结束后继续');
+            }else if(ready){
+              status(held===gesture && shapeMode!==gesture?'请放下手再做动作':labels[gesture]);
+              if(held!==gesture){
+                held=gesture;
                 samples=[];
-                held='';
-                status('动画或弹窗结束后继续');
-              }else if(ready){
-                status(held===gesture && shapeMode!==gesture?'请放下手再做动作':labels[gesture]);
-                if(held!==gesture){
-                  held=gesture;
-                  samples=[];
-                  closeTreeAndHide();
-                  shapeMode=gesture;
-                  btnShape.textContent=SHAPE_LABELS[gesture];
-                  const view=sceneLayout();
-                  spawnFirework(view.cx,view.cy,false);
-                  playSparkleChime();
-                }
-              }else if(gesture){
-                status(held===gesture?labels[gesture]:'请保持动作…');
-              }else if(!result.landmarks.length){
-                status('未检测到手 · 请露出手腕');
-              }else{
-                status(result.landmarks.length===2?'双手指尖靠拢比心':'请张开手掌或握拳');
+                closeTreeAndHide();
+                shapeMode=gesture;
+                btnShape.textContent=SHAPE_LABELS[gesture];
+                const view=sceneLayout();
+                spawnFirework(view.cx,view.cy,false);
+                playSparkleChime();
               }
-              cameraTimer=setTimeout(scan,Math.max(12,75-(performance.now()-now)));
-            }catch{fail('手势分析中断，请重新开启或换用系统浏览器')}
-          }
-          scan();
-        }catch(error){
-          fail(error.name==='NotAllowedError'?'摄像头权限被拒绝，请在浏览器中允许访问':failure);
+            }else if(gesture){
+              status(held===gesture?labels[gesture]:'请保持动作…');
+            }else if(!result.landmarks.length){
+              status('未检测到手 · 请露出手腕');
+            }else{
+              status(result.landmarks.length===2?'双手指尖靠拢比心':'请张开手掌或握拳');
+            }
+            cameraTimer=setTimeout(scan,Math.max(12,75-(performance.now()-now)));
+          }catch{fail('手势分析中断，请重新开启或换用系统浏览器')}
         }
+        scan();
       }
 
       function setupDrawer(){
